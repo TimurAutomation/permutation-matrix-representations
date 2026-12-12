@@ -2,7 +2,7 @@
 
 ## Abstract
 
-We investigate the minimum number of distinct permutation matrices needed in an additive representation of a semi-magic square over an abelian group. We count the second support layer for every common sum and matrix order, and determine the complete distribution at order three. Over the additive group of the field of four elements, we establish exact maximum support for the even and large odd ranges, leaving six odd intervals unresolved. We prove the sharp order-four threshold for preservation of individual support under group inclusion, and an all-order stochastic sandwich for finite abelian extensions. These statements distinguish distribution, maximum support, and pointwise invariance. For the five-element field, we give an all-order upper bound, exact order-five values, sharp bounds for restricted families, and a sparse-core reduction. We also give the exact order-four group saturation threshold, the extension-field profile, and the extent of the finite classification. Retained exact computations are specified where they are essential to a proof; no general finite diameter formula is asserted.
+We investigate the minimum number of distinct permutation matrices needed in an additive representation of a semi-magic square over an abelian group. We count the second support layer for every common sum and matrix order, and determine the complete distribution at order three. Over the additive group of the field of four elements, we establish exact maximum support for the even and large odd ranges, leaving six odd intervals unresolved. We prove the sharp order-four threshold for preservation of individual support under group inclusion, and an all-order stochastic sandwich for finite abelian extensions. These statements distinguish distribution, maximum support, and pointwise invariance. For the five-element field, we give an all-order upper bound, exact order-five values, sharp bounds for restricted families, and a sparse-core reduction. We also give the exact order-four group saturation threshold, the extension-field profile, and the extent of the finite classification. Exact computations are specified where they are essential to a proof; no general finite diameter formula is asserted.
 
 ## Main results
 
@@ -96,11 +96,11 @@ These bounds transfer to the unrestricted maximum over finite abelian groups who
 
 ### 9. Exact order five and the general upper envelope
 
-Write the positive matrix order as $n=5k+r$, $0\le r<5$. For common sum $s$,
+Let $d$ be the maximum number of nonzero entries on a row or column and write $d=5k+r$, $0\le r<5$. For common sum $s$,
 
 $$\beta_{\mathbb F_5}(A)\le8k+c_r+[s\ne0],\qquad (c_0,c_1,c_2,c_3,c_4)=(8,8,10,12,14).$$
 
-At order five, the maximum equals eight at every common sum. At order $5k$ with $k\ge1$ and common sum zero, the unrestricted maximum lies in $[8k,8k+8]$. The general maximum remains open.
+The displayed bound also gives the order-based envelope because it is nondecreasing in $d\le n$. At order five, the maximum equals eight at every common sum. At order $5k$ with $k\ge1$ and common sum zero, the unrestricted maximum lies in $[8k,8k+8]$. The general maximum remains open.
 
 [Full proof or scoped statement in the manuscript](Article.en.pdf#page=20).
 
@@ -136,7 +136,7 @@ For any odd prime field, the two-label palette differences form an integer basis
 
 Put $D=(n-1)^2+1$ for $n\ge2$. Every finite abelian group with $|G|\ge\max\{2,\binom{n!}{D-1}\}$ has $M_G(n)=D$.
 
-At order four the exact uniform threshold is 170: every finite abelian group of order at least 170 has maximum ten, whereas $M_{C_{13}^2}(4)=9$. In the retained catalogue below 170, 250 of 324 isomorphism types are exact, and the remaining 74 have interval $[9,10]$. [Catalogue coverage](Article.en.pdf#page=25).
+At order four the exact uniform threshold is 170: every finite abelian group of order at least 170 has maximum ten, whereas $M_{C_{13}^2}(4)=9$. In the finite catalogue below 170, 250 of 324 isomorphism types are exact, and the remaining 74 have interval $[9,10]$. [Catalogue coverage](Article.en.pdf#page=24).
 
 ### 14. Exact profile for extension fields at order four
 
@@ -153,7 +153,7 @@ For additive $\mathbb F_{p^r}$ with $r\ge2$, the complete order-four profile is:
 
 This is an exact profile at matrix order four, not a classification for arbitrary matrix order.
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=28).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=27).
 
 ### 15. Height of an integer support-ten square
 

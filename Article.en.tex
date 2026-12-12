@@ -44,7 +44,7 @@ stochastic sandwich for finite abelian extensions. These statements
 distinguish distribution, maximum support, and pointwise invariance.
 For the five-element field, we give an all-order upper bound,
 exact order-five values, sharp bounds for restricted families,
-and a sparse-core reduction. We also give the exact order-four group saturation threshold, the extension-field profile, and the extent of the finite classification. Retained exact computations are specified where they are essential
+and a sparse-core reduction. We also give the exact order-four group saturation threshold, the extension-field profile, and the extent of the finite classification. Exact computations are specified where they are essential
 to a proof; no general finite diameter formula is asserted.
 \par\smallskip\endgroup\smallskip
 \begingroup\renewcommand{\thefootnote}{}\renewcommand{\footnotesize}{\small}\footnotetext{\normalfont \textbf{Keywords:} semi-magic matrices; permutation matrices; finite fields; finite abelian groups; support; diameter. \par\textbf{MSC2020:} 05B20 (primary); 05C70, 20K01 (secondary).}\endgroup
@@ -872,7 +872,7 @@ The odd upper bound now gives equality.
 \subsection{Small orders and exact finite certificates}\label{small}
 For \(n=1,2\) the values follow from the permutation dictionary
 directly. At \(n=3\), Theorem~\ref{thm:three} gives the exact maximum
-\(6-\lceil6/4\rceil=4\), without repeating the six-coefficient proof.
+\(6-\lceil6/4\rceil=4\), by the order-three distribution formula.
 
 At order four use compact coordinates (top-left \(3\)-square
 and common sum), bijective with \(\F^{10}\). The exact
@@ -884,9 +884,7 @@ support. The complete finite histogram of its \(4^{10}\) states is
 \[
  (1,72,2322,41940,347673,597276,59292).
 \]
-Its largest nonzero layer is six. The independent small-rank
-and Cayley computations retained with the proof give the same
-diameter; the displayed histogram is the exact DP output.
+Its largest nonzero layer is six. Independent small-rank and Cayley graph computations confirm this diameter.
 
 At order five, normalize the common sum to zero or \(a\).
 By row and column permutations choose the lexicographically
@@ -903,8 +901,7 @@ binary lift for the fixed cap. Search recursively over row
 choices, intersecting each column's admissible lift-word set
 with the selected bit. This is exact: a completed row assignment
 has all column bits fixed and survives exactly when it satisfies
-every cap and parity. There is no numerical solver or node
-cutoff. The results are:
+every cap and parity. The enumeration is exhaustive and uses exact arithmetic. The results are:
 \[
 \begin{array}{c|r|c}
 s&\text{doubly sorted matrices}&\text{valid fixed cap}\\ \hline
@@ -915,9 +912,7 @@ a&1,423,046&(2,3,3)
 Both exhaustive implementations agreed on the counts and on
 validity of the cap in every case. The odd analytic lower gives
 eight. These are counts of doubly sorted matrices, not orbit
-counts. Full finite source and replay logs accompany the
-manuscript; these computations are not extrapolated to larger
-orders.
+counts. The computations cover only the stated orders.
 
 \subsection{Scope, evidence and unresolved cases}
 Combining the lower and upper proofs establishes Theorem~\ref{main}.
@@ -929,20 +924,13 @@ n&7&9&11&13&15&17\\ \hline
 \text{upper}&12&15&18&21&24&27
 \end{array}
 \]
-The local supplementary proofs and executable evidence include
-the exact degree-cap equivalence, the constructive matching
-routines, the exhaustive small-order runs, and original-matrix
-checks of the even triple-cut case in both orientations, including
-detached and empty vertices and the exceptional terminal.
-The infinite proofs do not use empirical coverage as a substitute
-for their quantified arguments.
+The supplementary material includes the degree-cap equivalence, constructive matching arguments, exhaustive small-order computations, and checks of both orientations of the even triple-cut case, including detached and empty vertices and the exceptional terminal.
 
 \section{Coefficient-group inclusion and extension}\label{sec:inclusion}
 The signed integer/rational support dichotomy and the underlying
-saturated flat census at order four are due to the external
-pinned source \cite{donor}. Its isolated eight-permutation
+saturated flat census at order four were established in \cite{donor}. Its isolated eight-permutation
 flat at order five is also used below. Our contribution here
-is an independent integer-only replay, the group-inclusion
+is an independent verification by integer arithmetic, the group-inclusion
 implication, and an explicit finite coefficient-group witness
 with both supports determined exactly. We distinguish these
 from the cited integer/rational result. The public question
@@ -961,8 +949,8 @@ Every such flat of rank \(r\) has a basis consisting of \(r\)
 permutation columns which generates \(\Lambda_W\) over the
 integers.
 \end{lemma}
-\begin{proof}[Exact finite proof and independent replay]
-The external source \cite{donor} proves the assertion by modular
+\begin{proof}[Exact finite proof]
+The cited work \cite{donor} proves the assertion by modular
 rank and Smith-minor tests. We verify it independently with
 primitive integer quotients, without choosing a prime or using a
 bound on minors. The following is the complete enumeration
@@ -1034,12 +1022,7 @@ r&\text{distinct flats}&\text{with primitive basis}\\ \hline
 \]
 The complete census has 240,162 flats, agreeing with the
 external result at every rank. In fact every parent-to-child
-direction group in this replay had a primitive representative,
-a stronger flag property. The C\# implementation uses checked
-64-bit integer Euclidean operations, and a Python wrapper checks
-the exact source pins and all counts. No floating calculation
-or missing flat is admitted. This establishes the lemma by
-finite exhaustive proof.
+direction group had a primitive representative, which establishes the stronger flag property. All quotient operations use exact integer arithmetic, and the census includes every flat. This establishes the lemma by finite exhaustion.
 \end{proof}
 
 \subsection{Universal preservation under group inclusions}
@@ -1252,13 +1235,10 @@ least \(n\) even over \(G\), since a permutation contributes to only
 one cell of the first row; its projection is zero. That matrix has
 probability \(|G|^{-D}\) in the coupling, proving the strict lower
 tail bound. It does not imply strictly increasing diameters.
-The exact original-matrix replay on split and nonsplit extensions
-at orders two and three checked 33,473 states, including all
-projection-fiber pairs and actual shortest-coefficient lifts.
-The finite replay is a regression of the general argument.
+An independent check on split and nonsplit extensions of orders two and three covers 33,473 states, including all projection-fiber pairs and shortest-coefficient lifts.
 
 \subsection{Strict lower bounds over cyclic order five}
-We retain an independent lower-bound result for the unrestricted
+We establish lower bounds for the unrestricted
 maximum \(M_{C_5,s}(n)\) at common sum \(s\).
 \begin{theorem}\label{five}
 For the additive cyclic group of order five,
@@ -1394,23 +1374,10 @@ the first and third raise the earlier scalar lower bounds
 \(8k+3,8k+6\), respectively. They are strict finite lower
 bounds relative to those precise baselines, not a claimed
 improvement of all external sources or the known fixed-group
-asymptotic. The prior exact certificate script independently
-checks the row signature recursion and all eleven weighted
-profiles and six empty-profile exclusions. There is no
-matching unrestricted upper asserted for these families.
+asymptotic. The finite verification covers the row-signature recursion, all eleven weighted profiles, and six empty-profile exclusions. Matching unrestricted upper bounds remain open.
 
 \subsection{Evidence and limitations}
-The independent all-rank replay is frozen with the exact source
-and external commit pins. The finite-group witness is separately
-checked on all 120 order-five permutations, direct binary and
-ternary arithmetic, and actual reconstructions at orders
-5, 6, and 9. The extension proof, not sample extrapolation,
-handles all other orders. The fixed-size subgroup theorem
-is conditional on a complete exact finite computation at
-order four, whereas the larger-order construction is explicit.
-The cyclic-order-five certificate is a finite integer proof
-of the stated infinite lower ranges. No global maximum formula
-for all finite groups is asserted.
+The finite-group witness was verified using all 120 order-five permutations, binary and ternary arithmetic, and reconstructions at orders 5, 6, and 9. The extension argument covers every larger order. The order-four inclusion theorem relies on the exhaustive flat census; the larger-order counterexample is explicit.
 
 \section{Five-element field: exact cases and upper bounds}
 Throughout this section the coefficient group is the additive group of
@@ -1674,7 +1641,7 @@ contain zero. Their union is strictly smaller than \(G^D\)
 under the stated condition (also for a single kernel).
 The integral basis upper bound proves equality.
 
-At order four the rank-nine normal bank has 7813 primitive
+At order four the set of rank-nine normals has 7813 primitive
 normals up to sign. By the saturated-flat property established
 in the group-inclusion section, a vanishing normal is sufficient
 as well as necessary for a representation with at most nine
@@ -1684,17 +1651,11 @@ order of a nonsaturating group is a finite certificate: the
 integer witness of height 48 has all normal evaluations
 nonzero with absolute values at most 288, so every group with
 exponent at least 289 saturates. For the remaining groups up
-to the general normal-bank cutoff, direct witnesses and
+to the general cutoff given by the number of normals, direct witnesses and
 subgroup transfers cover every order from 170 onward.
 The finite witness library uses canonical invariant-factor
 chains. For rank at most three, exponent at most 288 and order
-at most 7813 there are 2344 types. The first 139 explicit
-or uniform donors, together with the ternary mixed-factor
-construction, cover 801; 267 additional verified targets and
-subgroup transfers cover 1838, leaving 506. Subsequent
-positive transfers reduce the remaining list to 238 of maximum
-order 173; sixteen further explicit positives reduce it to
-222 of maximum order 169. The complementary higher-generator-rank classification is
+at most 7813 there are 2344 types. Explicit saturation witnesses, the ternary mixed-factor construction, and subgroup monotonicity cover 2,122 of these types. The remaining 222 have order at most 169. The complementary higher-generator-rank classification is
 as follows. For generator rank at least four the diameter is
 eight for \(C_2^4\), nine for
 \(C_2^3\times C_4,C_2^4\times C_3,C_2^5,C_2^6,C_3^4\),
@@ -1716,11 +1677,9 @@ non-elementary case contains \(C_3^3\times C_9\), and the
 elementary component with any coprime factor contains
 \(C_3^4\times C_m\) for some prime \(m\ne3\). The binary
 factor \(m=2\) has an explicit saturation witness; for odd
-\(m\ge5\) the retained mixed-group witnesses apply.
+\(m\ge5\) the mixed-group saturation witnesses apply.
 The pure ternary group \(C_3^4\) has exact diameter nine.
-Each saturation donor is checked against all 7813 original
-integer normals, and transfers use the subgroup diameter
-monotonicity already proved. The elementary exceptions follow from the finite dual-space
+Each saturation witness is tested against all 7813 integer normals; transfers use subgroup diameter monotonicity. The elementary exceptions follow from the finite dual-space
 criterion in the extension-field section. For completeness,
 the two mixed exceptions use the following distinct argument.
 
@@ -1802,7 +1761,7 @@ does not saturate, establishing minimality of 170.
 \end{proof}
 
 For the finite catalogue below 170, 250 of the 324 isomorphism
-types have exact values in the retained classification; the
+types have exact values in the finite classification; the
 remaining 74 have interval \([9,10]\). This is a coverage
 statement about a finite catalogue, not a complete formula.
 For example, \(M_{C_5}(4)=M_{C_6}(4)=M_{C_7}(4)=7\).
@@ -2031,7 +1990,7 @@ does not imply it.
 
 \subsection{Exact extension-field profile at order four}
 At order four the coefficient group of \(\mathbb F_{p^r}\) is
-\((\mathbb Z/p\mathbb Z)^r\). The retained exact finite
+\((\mathbb Z/p\mathbb Z)^r\). The exact finite
 classification for \(r\ge2\) is
 \[
 \begin{array}{c|rrrrrr}
@@ -2080,7 +2039,7 @@ nonnegative zero-frequency contribution. The exact integer
 certificate uses the eighteen normal orbits, \(f(0)=1000037\),
 and \(\widehat f(0)=100550169\). All 59,049 Fourier values are
 nonnegative (checked in the integer cyclotomic ring), giving
-\(|C|\le587<3^6\). The retained lower witness excludes all
+\(|C|\le587<3^6\). The lower witness excludes all
 43,482 rank-eight flats. This gives diameter nine rather than
 ten; the other small extension cases use the explicit
 permutation-span and complement-space certificates. These
@@ -2094,13 +2053,12 @@ height-48 example gives an upper bound. The global minimum is
 not established here. An analytic restriction is that a
 support-ten square at height at most \(H\), \(H\ge3\), cannot
 have all row-pair and column-pair sup distances at least
-\(2H-2\). The retained finite exclusion of extreme-entry
+\(2H-2\). The finite exclusion of extreme-entry
 patterns proves this restriction; independently the repeated-line
 subclass has exact minimum 48. A separate ongoing search
 records exclusions in 4,630 of 5,752 sign/sum classes for the
 height-47 domain, including primary and transported exclusions.
-This is a research-status count, not a fully independently
-replayed proof of those classes or a global lower bound.
+This is a research-status count, not an independently verified exclusion of every counted class or a global lower bound.
 No unverified lower endpoint is claimed.
 
 \section{Conclusion and reproducibility}
@@ -2114,15 +2072,10 @@ zero-sum matrices. Finite group classification and pointwise inclusion
 are distinct from asymptotic fixed-group results. No general finite
 diameter formula is claimed.
 
-The accompanying proof archive contains the finite certificates,
-source checkers, and supplementary arguments. Its README gives
-the replay commands and describes their scope. The archive is
-distributed with the article.
+The accompanying proof archive contains the finite certificates, verification programs and supplementary arguments. Its documentation specifies the reproduction procedure and its scope.
 
 AI-assisted proof development, coding, verification and exposition
 were used, including GPT-6.2 for manuscript assembly and editorial checks.
-The article distinguishes finite computational evidence from
-the general arguments that extend it to the stated domains.
 
 \clearpage
 \begin{thebibliography}{9}
@@ -2140,8 +2093,8 @@ R. A. Brualdi and S. A. Meyer, \emph{A Gale--Berlekamp permutation-switching pro
 \bibitem{donor}
 FlareZ123/sniper, \emph{Signed permutation support:
 exact rational--integer dichotomy at order five}, 1 December
-2026, pinned commit ee80a664df3db8b858d04afd7088c879c8876c30.
-\href{https://github.com/FlareZ123/sniper/blob/ee80a664df3db8b858d04afd7088c879c8876c30/problems/semimagic-integer-small/im-results/signed-support-dichotomy-agent30.md}{Primary result and checker}.
+2026.
+\href{https://github.com/FlareZ123/sniper/blob/ee80a664df3db8b858d04afd7088c879c8876c30/problems/semimagic-integer-small/im-results/signed-support-dichotomy-agent30.md}{Versioned source}.
 
 \bibitem{myersonstudy}
 T. Bakhodirkhodzhaev, \emph{Sharp permutation-matrix support of semi-magic matrices over the field of three elements}, version 4, Zenodo (2026).
