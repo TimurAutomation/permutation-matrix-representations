@@ -1,0 +1,2055 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\G}{G}
+\newcommand{\bG}{\beta_G}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\F}{\mathbb F_4}
+\newcommand{\xor}{\mathbin{\oplus}}
+\title{Permutation Matrix Representations over Fields and Abelian Groups}
+\author{Timur Bakhodirkhodzhaev\\\small ORCID: \href{https://orcid.org/0009-0009-0068-8582}{0009-0009-0068-8582}}
+\date{Revised 12 December 2026\\\small \href{https://doi.org/10.5281/zenodo.25115549}{doi:10.5281/zenodo.25115549}}
+\hypersetup{pdftitle={Permutation Matrix Representations over Fields and Abelian Groups},pdfauthor={Timur Bakhodirkhodzhaev}}\begin{document}
+\maketitle
+\begin{abstract}
+We investigate the minimum number of distinct permutation matrices
+needed in an additive representation of a semi-magic square over
+an abelian group. We count the second support layer at every
+common sum and all matrix orders, and the complete distribution
+at order three. Over the additive group of the field of four
+elements we establish exact maximum support for the even and large
+odd ranges, with six remaining odd intervals explicitly unresolved.
+We prove the sharp order-four threshold for preservation of
+individual support under group inclusion, and an all-order
+stochastic sandwich for finite abelian extensions. These statements
+distinguish distribution, maximum support, and pointwise invariance.
+For the five-element field we give an all-order upper envelope, exact order-five values, sharp restricted families, and a sparse-core reduction. We also give the exact order-four group saturation threshold, the extension-field profile and the extent of the finite classification. Retained exact computations are specified where they are essential
+to a proof; no general finite diameter formula is asserted.
+\end{abstract}
+\tableofcontents
+\section{Common definitions and background}\label{sec:definitions}
+Write \(G\) additively, with identity zero, and let \(q=|G|\) when
+\(G\) is finite. A semi-magic matrix of size \(n\geq1\) has all row
+and column sums equal to the same \(s\in G\). Write \(aP\) for the
+matrix whose entries are \(a\) at the ones of the permutation matrix
+\(P\), zero elsewhere. Define \(\beta_G(A)\) as the least number
+of distinct permutation matrices with nonzero coefficients whose
+sum is \(A\). The zero matrix has support zero. Repeated terms
+can be merged by addition and zero coefficients removed. For finite
+\(G\) let \(M_G(n)=\max_A\beta_G(A)\), and let \(M_{G,s}(n)\) be the
+corresponding maximum at a fixed common sum.
+
+The compact coordinates are the top-left \((n-1)\)-square followed
+by \(s\), with dimension \(D=(n-1)^2+1\). They determine the last
+row and column uniquely by subtraction; the final corner is consistent
+because both total row and column sums are \(ns\). The integral
+permutation columns span \(\mathbb Z^D\). For \(n\geq2\) take the identity,
+each transposition \((i,n)\) and each directed three-cycle
+\(i\to j\to n\to i\) with distinct \(i,j<n\). The differences
+of the transpositions with the identity give negative diagonal
+unit vectors in the top-left block; differences of the cycles
+with the identity give an off-diagonal unit vector minus two
+diagonal units. These generate all compact cell units, and the
+identity has common-sum coordinate one. The list has exactly
+\(D\) columns and is an integral basis. For \(n=1\) the identity
+alone suffices. Applying this integral coordinate change to
+any abelian group gives \(\beta_G(A)\leq D\).
+
+This objective is related to the cyclic-coefficient support problem
+of Leep and Myerson~\cite{leep} and the computational questions of
+Myerson~\cite{mo}, but differs from ordinary cell-space covering
+radii~\cite{brualdi2015} and from positive convex decompositions.
+The additive group of \(\mathbb F_4\) is \(C_2^2\), not \(C_4\).
+We separate exact counting, diameter, and coefficient-group comparison as different questions about this single support function. The earlier order-specific Myerson study~\cite{myersonstudy} is a separate work.
+
+\section{Permutation-support distribution}\label{sec:distribution}
+Write \(N_2(n,G;s)\) for the number of matrices with common sum
+\(s\) and \(\beta_G(A)=2\), and put \(N_2(n,G)=\sum_{s\in G}N_2(n,G;s)\).
+\subsection{Counting two matchings}
+For \(m\geq2\) let \(d_m\) be the number of derangements of \(m\) elements,
+and let \(t_m\) be the number of simple bipartite \(2\)-regular graphs on
+two fixed labelled sets of \(m\) vertices each. Define
+\begin{align*}
+ B_n&=n!(n!-1),\\
+ D_n&=\sum_{m=2}^n\binom{n}{m}^2 m!d_m,\\
+ T_n&=\sum_{m=2}^n\binom{n}{m}^2t_m,\\
+ V_n&=\sum_{m=2}^n\binom{n}{m}^2t_m(n-m)!.
+\end{align*}
+Empty sums are zero. The quantities needed in these expressions can be
+evaluated without a permutation-matrix search:
+\[
+ d_m=m!\sum_{j=0}^m\frac{(-1)^j}{j!},\qquad
+ t_m=(m!)^2[x^m]\exp\left(\sum_{j\geq2}\frac{x^j}{2j}\right).
+\]
+Here \([x^m]\) denotes formal coefficient extraction.
+
+\begin{lemma}\label{lem:matching-count}
+For every \(m\geq2\),
+\[
+ t_m=m!\sum_{\sigma\in\mathcal D_m}2^{-c(\sigma)}
+ \leq\frac{m!d_m}{2},
+\]
+where \(\mathcal D_m\) is the set of derangements and \(c(\sigma)\) is the number of cycles. Equality holds for \(m=2,3\),
+and the inequality is strict for every \(m\geq4\). Moreover,
+\[
+ B_n=\sum_{m=2}^n\binom{n}{m}^2 m!d_m(n-m)!.
+\]
+\end{lemma}
+\begin{proof}
+An ordered pair of edge-disjoint perfect matchings on the two labelled
+sets is specified by its first matching (\(m!\) choices) and a relative
+derangement. The union is a disjoint union of even cycles. If there are
+\(c\) cycles, it admits \(2^c\) ordered decompositions into the two
+matchings, obtained by alternating edges on each cycle. Weighting each
+ordered pair by \(2^{-c}\) therefore counts each graph exactly once.
+The exponential formula for permutations with no fixed points and
+cycle weight \(1/2\) gives the displayed generating function.
+Every derangement has at least one cycle, and at \(m=2,3\) it has exactly
+one. For each \(m\geq4\), a permutation consisting of a 2-cycle and an
+\((m-2)\)-cycle gives a strict contribution to the inequality.
+Finally, count ordered distinct full matchings by the \(m\) rows and \(m\)
+columns on which they differ: choose these sets, choose the first
+matching and relative derangement there, and choose a shared matching
+on the remaining \(n-m\) rows and columns. This yields \(B_n\).
+\end{proof}
+
+\subsection{Exact count at a prescribed common sum}
+Write \(G[2]=\{a\in G:2a=0\}\), \(\tau=\card{G[2]}-1\), and for
+\(s\ne0\) put \(r_s=\card{\{a\in G:2a=s\}}\).
+Thus \(r_s\) is either zero or \(\card{G[2]}\), according as \(s\)
+is outside or inside the image \(2G\).
+
+\begin{theorem}\label{thm:slices}
+For every \(n\geq1\) and every finite abelian group \(G\),
+\begin{align}
+ N_2(n,G;0)&=\frac{q-1-\tau}{2}D_n+\tau T_n,\label{eq:zero}\\
+ N_2(n,G;s)&=\frac{q-2-r_s}{2}B_n+r_s V_n,\qquad s\ne0.
+ \label{eq:nonzero}
+\end{align}
+The support-one count at common sum \(s\) is \(n!\) if \(s\ne0\)
+and zero otherwise; the support-zero count is one at \(s=0\) and
+zero otherwise.
+\end{theorem}
+\begin{proof}
+Every matrix with support two has the form \(aP+bQ\) with distinct
+permutation matrices \(P,Q\) and \(a,b\ne0\). Conversely, every such
+sum has support exactly two: a row where \(P\) and \(Q\) differ has
+two nonzero entries, which is impossible for support zero or one.
+
+Call a row active if the two matching edges differ, and define active
+columns in the same way. Inactive rows share a matching edge with label
+\(a+b\) or have no nonzero entry if \(a+b=0\). Active rows have exactly
+two nonzero entries with labels \(a,b\); the active columns likewise
+have degree two in the nonzero support. Thus the original matrix itself
+determines the active sets, the unordered coefficient pair (including
+multiplicity), and which of the following four cases applies. In
+particular, outputs from different unordered coefficient pairs cannot
+coincide.
+
+\medskip\noindent
+\emph{Distinct coefficients, \(a+b\ne0\).}
+The labels at every active row determine the two matching edges
+unambiguously, after naming the two distinct coefficients. The common
+matching on inactive rows is visible through its nonzero label \(a+b\).
+It follows that the map from ordered distinct matchings with these
+fixed labels to matrices is injective, giving \(B_n\) matrices.
+
+\medskip\noindent
+\emph{Distinct coefficients, \(a+b=0\).}
+The active matching edges are still distinguishable by labels. The
+inactive common matching is invisible, and must not be counted.
+On \(m\) active rows and columns the count is \(m!d_m\).
+Choosing the active sets and summing gives \(D_n\).
+
+\medskip\noindent
+\emph{Equal coefficients, \(2a=0\).}
+The active graph is a simple bipartite \(2\)-regular graph labelled
+uniformly by \(a\). Its alternating decompositions into matchings
+give the same matrix. Outside it all entries are zero; hence the
+count is \(T_n\).
+
+\medskip\noindent
+\emph{Equal coefficients, \(2a\ne0\).}
+The active graph is again labelled uniformly by \(a\); on the
+inactive sets the common matching is now visible with label \(2a\).
+It has \((n-m)!\) choices, giving \(V_n\).
+
+All counted structures extend to full matchings: alternate on every
+active cycle and fill the remaining sets with the prescribed or an
+arbitrary common matching. Thus there are no missing outputs.
+
+If \(s=0\), there are \(\tau\) equal nonzero pairs and
+\((q-1-\tau)/2\) unordered distinct opposite pairs.
+For \(s\ne0\), the \(q-2\) possibilities \(a\ne0,s\) determine
+\(b=s-a\ne0\). Exactly \(r_s\) have \(a=b\); the other possibilities
+form \((q-2-r_s)/2\) unordered pairs. Inserting the respective counts
+proves \eqref{eq:zero} and \eqref{eq:nonzero}.
+The statements about support zero and one are immediate.
+\end{proof}
+
+\subsection{The first dependence on the group structure}
+\begin{corollary}\label{cor:slice}
+At fixed group order \(q\), the zero-common-sum second-layer count
+depends only on \(q\) for \(n\leq3\). For every \(n\geq4\) it is
+strictly decreasing in \(\tau\) among groups of that order.
+For a nonzero common sum the count depends on \(q\) and \(r_s\);
+the coefficient of \(r_s\) is zero for \(n\leq3\) and strictly
+negative for \(n\geq4\).
+\end{corollary}
+\begin{proof}
+Rewrite \eqref{eq:zero} as
+\[
+ N_2(n,G;0)=\tfrac12(q-1)D_n-\tau(D_n/2-T_n).
+\]
+Lemma~\ref{lem:matching-count} implies that \(D_n/2-T_n=0\) for \(n\leq3\) and is positive
+for \(n\geq4\). Similarly,
+\[
+ N_2(n,G;s)=\tfrac12(q-2)B_n-r_s(B_n/2-V_n),
+\]
+and
+\[
+ B_n/2-V_n=\sum_{m=2}^n\binom{n}{m}^2
+       (m!d_m/2-t_m)(n-m)!.
+\]
+The same conclusion follows. In particular, when \(q\) and \(n\geq4\)
+are known, the single zero-sum count determines the cardinality of
+\(G[2]\), though not the full isomorphism type of \(G\).
+\end{proof}
+
+\begin{corollary}\label{cor:aggregate}
+Let \(O=(q-1-\tau)/2\) and \(U=\binom{q-1}{2}-O\).
+Then
+\[
+ N_2(n,G)=U B_n+O D_n+\tau T_n+(q-1-\tau)V_n.
+\]
+At fixed \(q\) the aggregate count is independent of group structure
+for \(n\leq5\), and strictly increasing in \(\tau\) for every \(n\geq6\).
+\end{corollary}
+\begin{proof}
+There are \(U\) unordered distinct nonzero pairs with nonzero sum,
+\(O\) opposite distinct pairs, \(\tau\) equal pairs of order two and
+\(q-1-\tau\) other equal pairs. The four counts give the formula.
+The coefficient of \(\tau\) in the aggregate expression is
+\begin{align*}
+ \Delta_n&=(B_n-D_n)/2+T_n-V_n\\
+ &=\sum_{m=2}^n\binom{n}{m}^2
+   (m!d_m/2-t_m)\big((n-m)!-1\big).
+\end{align*}
+Every term is nonnegative. It is positive only if \(m\geq4\) and
+\(n-m\geq2\), and for \(n\geq6\) the term \(m=4\) is positive.
+Consequently \(\Delta_n=0\) exactly for \(1\leq n\leq5\).
+\end{proof}
+
+\paragraph{Example.}
+For \(n=4\), \(D_4=480\), \(T_4=222\), \(V_4=258\),
+and \(B_4=552\).
+The cyclic group \(C_4\) has \(\tau=1\), and the elementary abelian
+group \(C_2^2\) has \(\tau=3\). The counts are
+\[
+\begin{array}{lrrr}
+ G & s=0 & \text{nonzero sums (multiset)} & \text{total}\\
+ \hline
+ C_4 & 702 & 516,552,552 & 2322\\
+ C_2^2 & 666 & 552,552,552 & 2322
+\end{array}
+\]
+The aggregate count hides the distinction already present in the
+zero-sum slice. At \(n=6\), \(\Delta_6=4050\), since only \(m=4\)
+contributes, with \(4!d_4/2-t_4=18\). The aggregate counts are
+\(2{,}037{,}735\) for \(C_4\) and \(2{,}045{,}835\) for \(C_2^2\),
+a difference of \(8100\).
+
+\subsection{Complete support distribution at size three}
+\begin{theorem}\label{thm:three}
+For \(n=3\), the complete distribution of \(\bG(A)\), summed over the
+common sums, depends only on \(q\). For \(1\leq m\leq6\),
+\[
+ \#\{A:\bG(A)\geq6-m\}
+ =\frac{6!}{q}[x^6]\left(\sum_{j=0}^m\frac{x^j}{j!}\right)^q.
+\]
+The exact number at support \(k\) is the difference of the cumulative
+counts at \(k\) and \(k+1\), with the latter zero at \(k=5\).
+In particular, the maximum minimum support is
+\(6-\lceil6/q\rceil\).
+\end{theorem}
+\begin{proof}
+The six permutation matrices split into three even and three odd
+permutations. Every cell belongs to exactly one of each parity,
+and each even--odd pair shares exactly one cell. A coefficient
+vector is in the kernel of the sum map precisely when its even
+coefficients are all a common \(u\in G\), and its odd coefficients
+are all \(-u\). This follows by requiring the sum of the two
+coefficients at each of the nine cells to be zero. Thus the kernel
+has cardinality \(q\).
+The image has size \(q^5\). The semi-magic matrices of size three
+also have size \(q^5\): the top-left two-by-two entries and the common
+sum are arbitrary, and determine the remaining entries uniquely.
+Consequently the map is surjective.
+
+Negate the odd coefficient coordinates. In these coordinates the
+kernel acts by simultaneous translation of all six entries by \(u\).
+The support is the number of nonzero coordinates, so the minimum
+support of an orbit equals six minus the largest multiplicity of
+a group element among its six coordinates. Translation acts freely,
+and every orbit has \(q\) elements. There are
+\[
+ 6![x^6]\left(\sum_{j=0}^m x^j/j!\right)^q
+\]
+ordered six-tuples with all multiplicities at most \(m\).
+Divide by \(q\) to count the corresponding matrices.
+Finally the minimum possible largest multiplicity is
+\(\lceil6/q\rceil\), by the pigeonhole principle and an evenly
+distributed six-tuple, proving the maximum.
+\end{proof}
+
+\subsection{Exact computational checks and limitations}
+The proofs above are finite combinatorial arguments valid for the
+stated unrestricted domains; the following finite checks are
+regressions, not extrapolations. We enumerated every unordered pair
+of distinct permutation matrices and every assignment of two nonzero
+coefficients on the complete group-size cases \(n=1,2,3,4\) for
+sixteen finite abelian groups (including the trivial group), and
+at \(n=5\) for \(C_4,C_2^2\). Deduplicating actual full matrices,
+checking each row and column sum, and excluding support-zero and
+support-one collisions gave agreement in all 412 common-sum slices.
+The independent direct enumerator examined 298,172 representations
+and counted 280,682 distinct outputs summed over the 66 cases.
+The \(n=6\) aggregate example was also independently enumerated in
+earlier evidence, with 2,329,560 representations per group.
+The order-three distribution was checked by exact breadth-first
+search of all original semi-magic matrices for ten groups of order
+two through nine.
+
+The results establish complete counts for the second support layer,
+and the entire order-three distribution. They do not determine the
+largest minimum support for arbitrary \(n\), nor distinguish all
+nonisomorphic groups of the same order.
+
+\section{Exact diameter ranges over the additive group of \(\mathbb F_4\)}\label{sec:four}
+\subsection{Statement and representation}
+Write the additive group of \(\F\) as \(\mathbb F_2^2\), with nonzero
+elements \(a,b,c=a+b\). A semi-magic \(n\)-square \(A\) has every row
+and column sum equal to \(s\). Let \(\beta(A)\) be its least support
+size in a combination of permutation matrices; repeated terms are
+merged and zero coefficients omitted. Define \(M(n)=\max_A\beta(A)\)
+over all common sums. This is the additive support objective
+related to the cyclic problem in Leep--Myerson~\cite{leep}, not the
+cyclic group of order four or the cell-space covering radius.
+
+\begin{theorem}\label{main}
+The following are exact:
+\[
+\begin{array}{c|ccccc}
+ n&1&2&3&4&5\\ \hline M(n)&1&2&4&6&8
+\end{array}
+\]
+and
+\[
+ M(2L)=3L+1\quad(L\geq3),\qquad
+ M(2L+1)=3L+3\quad(L\geq9).
+\]
+For \(3\leq L\leq8\),
+\[
+ 3L+2\leq M(2L+1)\leq3L+3.
+\]
+The two infinite ranges and the six interval bounds have analytic
+proofs; the stated small-order upper proofs at \(n=4,5\) use the
+finite computations described in Section~\ref{small}.
+\end{theorem}
+
+A raw occurrence representation uses three nonnegative integer
+matrices \(B_g\), one for each nonzero coefficient \(g\), satisfying
+\(\sum_g gB_g=A\) and having all row and column sums of \(B_g\)
+equal to \(k_g\). Hall's theorem decomposes each \(k_g\)-regular
+bipartite multigraph into \(k_g\) perfect matchings. Thus
+\(\beta(A)\leq\sum_g k_g\). Conversely any representation gives
+such occurrence matrices. A useful sufficient and necessary condition
+at fixed raw budget \((k_a,k_b,k_c)\) is a binary lift \(Z\), where
+\(A\) has binary coordinates \(X,Y\), and the three binary matrices
+\[
+ B_a=X\xor Z,\quad B_b=Y\xor Z,\quad B_c=Z
+\]
+have line degrees at most the respective caps and of the same parity.
+Necessity follows by reduction modulo two of integer occurrences.
+For sufficiency, for each label transport half the even deficits
+to arbitrary cells, adding equal pairs of that label. Both sides
+have equal deficit totals. This preserves \(A\), makes regular
+occurrence matrices, and gives the matching decomposition.
+
+\subsection{Nested rounding and a support bound}
+We repeatedly use the following integral rounding observation.
+On a bipartite graph, possibly with parallel labelled tokens, impose
+integer lower and upper quotas on a nested partition of the incident
+edges at each vertex, including its total degree. A fractional choice
+satisfying all these quotas has an integral counterpart. Indeed,
+put a tree of quota arcs at each row and column vertex, link the
+leaf classes by the actual token arcs of capacity one, and close
+the network by a return arc. Subtract lower bounds and solve the
+resulting integral flow feasibility problem. This yields the
+same quotas without assuming integrality for crossing partitions.
+
+\begin{lemma}\label{support}
+If \(d\) is the maximum nonzero support degree of a line and
+\(L=\lceil d/2\rceil\), then
+\[
+ \beta(A)\leq 3L+2\quad(s=0),\qquad
+ \beta(A)\leq 3L+1\quad(s\ne0).
+\]
+If \(s=0\) and every support degree is even, the first bound improves
+to \(3d/2\).
+\end{lemma}
+\begin{proof}
+Pad the nonzero edge tokens with zero-labelled tokens to degree \(2L\)
+at every vertex, by integer transportation. The case \(d=0\) is
+trivial. Choose a basis so that \(s=0\) or \(s=b\). Write each token
+as \((x,y)\). Every line has an even number of \(x=1\) tokens.
+Choose exactly \(L\) tokens, exactly half within each \(x\)-block,
+and between floor and ceiling of half within each residue.
+The fractional choice \(1/2\) is feasible; the quotas are nested,
+so the choice is integral. With \(z\) the choice bit, use occurrence
+bits \(x\xor z,y\xor z,z\) for \(a,b,c\). The first and third
+degrees equal \(L\); the second is \(L+d_y-2t_y\) where \(d_y\)
+is the original count of \(y=1\) and \(t_y\) its selected count.
+The two residue rounds give \(d_y-2t_y\leq2\); the parity is even
+if \(s=0\), odd otherwise, improving the latter bound to one.
+Pad with identical pairs and decompose. If all support degrees
+are even and \(s=0\), each original nonzero residue count is even,
+as is the zero-token count. All four residues split exactly in half.
+\end{proof}
+
+\subsection{A parity lemma for zero-sum matrices}
+For a zero-sum matrix let \(d_v\) be the nonzero degree at a line vertex
+\(v\). Its three residue degrees have the same parity as \(d_v\).
+Fix a target \(B\) with \(2B\geq d_v\) for every \(v\), and
+write \(z_v=2B-d_v\).
+At odd vertices reserve one unpaired incidence of each color.
+At a nonempty even vertex of degree less than \(2B\), we may reserve
+two incidences of one or of two distinct present colors (two per
+chosen color); otherwise it is inactive. A present color at an even
+vertex has degree at least two. Call a vertex active when some
+incidences are reserved. Join two active vertices if their reserved
+colors include a common color and they belong to the same actual
+connected component of that residue graph; take transitive closure.
+These are the terminal components.
+
+\begin{lemma}\label{trail}
+Suppose nonnegative integers \(t_v\) satisfy equal totals on the
+row and column sides. At ordinary active vertices require
+\(0\leq t_v\leq\lfloor(z_v-1)/2\rfloor\). At inactive vertices require
+\(0\leq t_v\leq z_v/2\) and \(z_v-2t_v\equiv0\pmod4\).
+In each terminal component one odd vertex may instead take
+\(t_v=(z_v+1)/2\). If in every terminal component \(C\)
+\[
+ \sum_{v\in C\cap R}(z_v-2t_v)
+ -\sum_{v\in C\cap S}(z_v-2t_v)\equiv0\pmod4,
+\]
+where \(R,S\) are the row and column sides, then
+\(\beta(A)\leq3B\).
+\end{lemma}
+\begin{proof}
+Pair all unreserved incidences by color at each vertex. Following
+paired incidences gives open trails with reserved endpoints and
+closed even trails. Splice a closed trail into an intersecting open
+one until every residue component with a reserved incidence is
+covered by open trails. Make an auxiliary multigraph on the terminal
+vertices with one edge for each open trail. It is bridgeless:
+split even vertices by their reserved colors and suppress their
+degree-two vertices. In each color the remaining odd vertices
+form a perfect matching of the common set of odd vertices, besides
+possible degree-two cycles. The union of the three matchings has
+every edge on an alternating two-color cycle. Subdivision, adjoining
+cycles and identifying split vertices preserve bridgelessness.
+If two open trails of a color meet but have endpoints in different
+auxiliary components, switch their tails at the meeting. Removing
+each of the two old nonbridge edges leaves its component connected;
+the switched edges merge them. As all edges of a relevant residue
+component are covered, repeating these switches realizes exactly
+the terminal components defined above.
+
+Let \(k_v\) be the number of reserved incidences at \(v\).
+Choose alternating selected/unselected edges along each trail,
+and write \(e\) for the selection bit at a reserved endpoint.
+The two endpoint bits agree on opposite bipartite sides and disagree
+on the same side, by trail length parity. Prescribe at each active
+vertex the XOR of its endpoint bits to be
+\[
+ p_v=B-t_v-(d_v-k_v)/2\pmod2.
+\]
+The sum of these prescribed parities in an auxiliary component
+must equal the number of its same-side edges modulo two. In fact,
+using \(2E_R+E_X=\sum_R k_v,\ 2E_S+E_X=\sum_S k_v\) for the
+same-side and crossing edge counts, the difference is
+\(\tfrac12(\sum_R(z_v-2t_v)-\sum_S(z_v-2t_v))\) modulo two,
+because \(k_v\equiv z_v\pmod2\). This is zero by hypothesis.
+Flipping an edge toggles both endpoint bits, so a spanning tree
+makes every prescribed parity attainable.
+At the permitted exceptional odd vertex require its three endpoint
+bits all one. Its degree is three, with no loop. In a bridgeless
+connected multigraph a degree-three vertex cannot be a cut vertex:
+each separated component would need at least two incident edges.
+After fixing these three bits, the remaining auxiliary graph is
+connected, and its total residual parity equation holds since the
+exceptional vertex satisfies its equation. The same spanning-tree
+argument now applies to the remaining vertices.
+
+Represent a selected cell of color \(g\) by singleton \(g\), and an
+unselected one by the other two labels. If \(u_g\) is the selected
+degree of color \(g\) and \(U=\sum_g u_g\), the occurrence degree
+of coefficient \(g\) is \(d_v-d_{v,g}-U+2u_g\); its parity is
+\(U=B-t_v\) modulo two. At an odd vertex of degree \(2m+1\),
+each \(u_g\) is a floor-half or ceiling-half, so every occurrence
+degree is at most \(m+2\). At an active even vertex of degree \(2m\),
+at most two colors deviate from exact half, each by at most one;
+the same upper \(m+2\) holds. The ordinary cap for \(t_v\) gives
+\(m+2\leq B-t_v+1\); parity excludes the extra unit. At an inactive
+vertex all counts are exactly halved, and the inactive hypothesis
+gives the cap and parity. At the exceptional odd vertex the all-up
+choice gives each occurrence degree \(m=B-t_v\).
+Transport the \(t_v\) zero triples \(a+b+c\) to cells using equal
+side totals. Pad all remaining even deficits by identical pairs.
+The three regular matrices have degree \(B\), proving the claim.
+\end{proof}
+
+\subsection{Odd orders: the unrestricted upper bound}
+Let \(n=2L+1\geq3\). For \(s\ne0\) normalize \(s=a\). Delete an
+arbitrary perfect matching from the full grid of actual cells
+(including zeros). Set \(U=X\xor Y,\ V=Y\); on every line
+\(d_U\) is odd and \(d_V\) even. Round the half-choice on the
+remaining \(2L\)-regular graph to a binary selection \(W\) of
+degree \(L\), with floor/ceiling half quotas in each \(U\)-block
+and each residue \((U,V)\) inside it. If the removed cell had bits
+\(r_U,r_V\), then the selected counts of ones satisfy
+\[
+ t_U\geq\lfloor(d_U-r_U)/2\rfloor=(d_U-1)/2,\qquad
+ t_V\geq d_V/2-1 .
+\]
+The second inequality follows by rounding its two residue classes:
+if \(r_V=0\) their sum is even and the rounding error at most one;
+if \(r_V=1\) exactly one class size is odd. On the full original
+grid, with \(W=0\) at removed cells, use
+\(B_a=W\xor U,\ B_b=W,\ B_c=W\xor V\). These represent \(A\)
+and have caps and parities \(L+1,L,L+2\).
+Hence \(\beta(A)\leq3L+3\).
+
+For \(s=0\), let \(B=L+1\). If \(d\leq n-1\), Lemma~\ref{support}
+already gives \(3L+2\). Otherwise transpose to obtain a full
+row \(r\). Make clusters of all nonempty actual residue components,
+joining at every odd vertex (all three colors present). The cluster
+containing \(r\) is the anchor. Every column meets the anchor
+through its \(r\)-cell, every odd column meets only the anchor,
+and an even column meets at most two nonanchor clusters.
+Every nonanchor cluster meets at least two columns: if it contains
+an odd row then that row has at least three nonzero entries;
+otherwise it has no odd vertex, is a single residue component,
+and every nonempty row of it has even positive degree.
+Counting incidences, any set of nonanchor clusters has at least
+as many neighboring columns as clusters. Match them injectively
+to columns by Hall. At each even column reserve the anchor color
+and, if assigned, the color of its cluster; at every nonempty
+even row choose any present color. All odd vertices are reserved
+as in Lemma~\ref{trail}. All these even vertices have positive
+slack and the selected terminal graph is connected: the matching
+attaches each nonanchor cluster to the anchor, and each other
+active vertex uses a color in some attached cluster.
+
+There are no empty columns. Let \(E\) count empty rows. If \(B\)
+is even or \(E=0\), take all triple counts zero. Otherwise assign
+one triple per empty row. If \(E\geq2\), every column has degree
+at most \(n-2\), and its ordinary cap is at least one; use \(E\)
+distinct columns. If \(E=1\) and some column degree is at most
+\(n-2\), use that column. The remaining case has exactly one
+empty row and every column degree \(n-1\). Every other row is
+full and odd, so each nonanchor cluster meets every column and
+there are at most two. Omit a column from the matching, leave it
+inactive, and put one triple there. The inactive degree \(2(B-1)\)
+has exactly the required parity after this triple. The remaining
+terminal graph stays connected because cluster connections use
+the full odd rows, not the omitted even column.
+In every case triple totals agree and inactive deficits are zero
+modulo four. Global row-minus-column deficits sum to zero, so
+the unique active component has the required parity. Lemma~\ref{trail}
+gives \(3B=3L+3\), completing the all-sum upper bound.
+
+\subsection{Even orders: odd-line covers}
+Let \(n=2L\geq6\). Nonzero sums are already bounded by \(3L+1\)
+using Lemma~\ref{support}; so are zero-sum matrices with \(d\leq n-2\).
+For \(s=0\) each line has its four residue counts all even or all odd.
+Call a line odd if its nonzero degree is odd. Choose a designated
+small coefficient \(c=a+b\). Suppose a simple two-factor \(F\)
+of the complete bipartite grid contains at least one non-\(c\)
+edge at every odd vertex. Select fraction \(1/2\) outside \(F\)
+and zero on \(F\), giving degree \(L-1\) at every vertex.
+We need an integral selection \(W\) of this degree satisfying
+\[
+ t_0+t_a\leq(d_0+d_a)/2,\qquad
+ t_0+t_b\leq(d_0+d_b)/2 .
+\]
+At an even line impose leaf upper quotas \(d_g/2\).
+At an odd line, if the two removed labels differ, impose every
+floor/ceiling half quota: the floors sum to \(L-2\), so only
+one label rounds up. Both displayed inequalities follow.
+If the two removed labels equal \(h\ne c\), impose upper
+floor-half at \(h\) and upper ceiling-half at other labels.
+The displayed pair containing \(h\) is safe; if \(h=0\) both
+are safe, otherwise impose the one remaining pair upper quota.
+All these constraints are nested, at each vertex separately.
+The original fractional selection obeys them, so an integral
+selection exists. Then \(X\xor W,Y\xor W,W\) have caps and
+parities \(L+1,L+1,L-1\), proving \(\beta(A)\leq3L+1\).
+
+We next show that \(F\) exists if the graph of non-\(c\) cells
+has a degree-at-most-two subgraph covering all odd vertices.
+Such a cover exists precisely when every subset of required
+rows, and every subset of required columns, has size at most
+twice its neighborhood. The two one-sided assignment conditions
+follow by cloning the opposite vertices twice. To combine them,
+use a circulation from a source to rows with bounds \([l_i,2]\),
+actual allowed edges of capacity one, columns to sink with
+bounds \([l_j,2]\), and a return arc of capacity \(2n\);
+\(l_v=1\) for required vertices, zero otherwise.
+For a cut containing neither source nor sink, the entering lower
+bounds are the required rows in it. The row assignment proves
+they are at most the number of actual outgoing cell edges plus
+twice the number of columns inside the cut. For a cut containing
+both source and sink the column assignment on the complement
+proves the corresponding bound. If only the sink is inside,
+the return arc covers all entering lower bounds; if only the
+source is inside, those lower bounds are zero. Thus every
+circulation cut condition holds and integral flow gives the cover.
+Necessity is direct degree counting.
+
+Delete redundant edges to make the cover inclusion-minimal.
+Each edge has a required degree-one endpoint. Thus degree-two
+vertices are centers of two-edge stars, and at most \(n/2\)
+vertices on either side are saturated. The unsaturated sets
+have at least three vertices each, deficits in \(\{1,2\}\)
+with equal totals, and the already used edges between them
+form a matching. Complete using all other edges between these
+sets, with capacity one. For a subset \(I\) of unsaturated rows,
+the exact transportation cut condition is
+\(\sum_{i\in I}r_i\leq\sum_j\min(c_j,|N(j)\cap I|)\).
+It holds for \(|I|\geq3\) since every column has two neighbors
+there; for \(|I|=1\) since there are at least two neighbors;
+and for \(|I|=2\) since every column has at least one neighbor
+and there are at least three columns. In the last case the
+only stronger demand is four, when both rows have deficit two
+and hence no forbidden edge, so the entire column deficit is
+available. This gives the desired simple two-factor.
+
+Consequently, if the upper bound has not been obtained for any
+of the three designated labels, for each \(g\ne0\) there is a
+failed Hall cut on one side, with required set \(S_g\) and
+non-\(g\) neighbors \(N_g\), where
+\[
+ |S_g|=2|N_g|+1\geq7 .
+\]
+To see equality, take an inclusion-minimal deficient set: deleting
+one vertex gives a nondeficient set with at most the original
+neighborhood. Hence \(|S_g|-1\leq2|N_g|<|S_g|\). Every cut line contains all four residues, so
+\(|N_g|\geq3\). Outside \(N_g\) each such line is labelled \(g\);
+the label occurs more than \(n/2\) times. Thus same-side sets
+for different labels are disjoint.
+
+\subsection{Even orders: the remaining three-cut case}
+We prove the stronger bound \(3L\) when the three covers fail.
+Call the cut lines core vertices. First join the actual residue
+components at odd vertices only. Each cut group lies in one
+base terminal component: all its lines meet through their
+common label outside their neighbor set. At most three base
+components contain core vertices. Activate every nonempty
+even slack line, reserving a color whose actual residue component
+meets a base core component if possible, otherwise any present
+color. Allow two colors at columns. In the all-row-cut case
+choose at most two distinct even slack columns as links between
+represented base core components, maximizing the number of merges
+using two colors at such columns. A column represents a component
+if it has a nonzero entry on a core row of that component.
+Different represented components have different available colors,
+else they were already joined. In particular two positive-zero
+columns seeing all groups permit all cores to join, unless an
+odd column has already joined them. Every active line with a
+nonzero entry at an opposite core vertex belongs to a final core
+component, by the color choice. Full and empty lines are inactive.
+
+Put \(z_v=n-d_v\). For every active vertex use the ordinary
+triple cap \(c_v=\lfloor(z_v-1)/2\rfloor\) from Lemma~\ref{trail}.
+In a terminal component \(C\) define
+\begin{align*}
+ p_C&=\tfrac12\left(\sum_{C\cap R}z_v-\sum_{C\cap S}z_v\right)
+          \pmod2,\\
+ R_C&=\sum_{C\cap R}c_v+{\bf1}_{C\ {\rm has\ an\ odd\ row}},\\
+ S_C&=\sum_{C\cap S}c_v+{\bf1}_{C\ {\rm has\ an\ odd\ column}}.
+\end{align*}
+The half is integral since the auxiliary endpoint multigraph has
+an even number of odd vertices per component.
+The attainable row-minus-column triple totals satisfying that
+component parity are precisely the integers of parity \(p_C\)
+in \([-S_C,R_C]\). Indeed, for nonnegative differences use only
+row triples, and for negative differences only column triples.
+Each ordinary side total up to its cap is attainable; its one
+additional unit, when present, uses just one exceptional odd vertex.
+No need to use both exceptional side capacities simultaneously.
+Empty rows contribute the interval \([\ell,L]\) of parity
+\(\ell=L\bmod2\), empty columns its negative; full vertices
+contribute zero. If each interval is nonempty, their sum is
+a step-two interval \([l,u]\). Both endpoints are even since
+total original row and column deficits agree and all inactive
+parities are accounted for. It remains to show \(l\leq0\leq u\).
+Then choose differences summing zero, and apply Lemma~\ref{trail}.
+
+Transpose if necessary to have two row cut groups and one column
+group, or all three row groups. Let \(a_0\) be the number of active
+rows outside final core components plus empty rows, and \(b_0\)
+the analogous column count. Every detached/empty line is zero on
+all opposite core vertices. A component having a positive effective
+row cap has maximum difference nonnegative; a positive effective
+column cap gives minimum nonpositive. Otherwise the worst required
+parity adjustment is one if the opposite cap is positive.
+
+\paragraph{Mixed orientation.}
+The two row groups have union size \(r\geq14\), the column group
+size \(t\geq7\). Each row group has some nonzero entry on the
+column group: an all-zero intersection would force each group
+inside the other's neighborhood and hence both
+\(|S_g|\geq2t+1\) and \(t\geq2|S_g|+1\), impossible.
+Both nonzero entries join their odd endpoints, so all cores are
+in one base component, with odd vertices on both sides.
+Every detached active row has \(z_v\geq t\), every detached
+active column \(z_v\geq r\); thus all their ordinary caps are
+positive and every component interval is nonempty.
+For \(u\), the noncore negative contributions are at worst
+\(-b_0\), from column-only components and empty columns.
+Each core row has odd \(z_v\geq b_0\), so its ordinary cap is
+at least \(\lfloor b_0/2\rfloor\). The effective core row cap
+has one extra unit, hence the maximum after parity adjustment
+is at least \(r\lfloor b_0/2\rfloor\). For \(b_0\geq2\) this
+dominates \(b_0\); for \(b_0\leq1\), \(u\geq-1\) and is even.
+Therefore \(u\geq0\). By exchanging sides, with \(r,t\)
+exchanged, \(l\leq0\).
+
+\paragraph{All row groups.}
+Let \(S\) be their disjoint union, \(r=|S|\geq21\) odd,
+\(N\) their neighbor union, and \(m=n-r\geq1\).
+Then \(|N|\leq(r-3)/2\). Every column outside \(N\) has
+all three labels on core rows. A detached active row has
+zero entries in all these columns (otherwise its color component
+meets a core), and a detached active column is zero on \(S\).
+Thus the respective deficits are at least \(n-|N|\geq13\)
+and \(r\geq21\). Every core component has an odd row, so all
+component intervals are nonempty. The preceding argument for
+\(u\) works unchanged using all \(r\) core rows, giving \(u\geq0\).
+For \(l\), the following four cases exhaust \(a_0,b_0\).
+
+If \(a_0\geq3\), every column outside \(N\) has positive
+zero count, sees all core groups, is nonempty, and has ordinary
+cap at least one. There are at least \(a_0+12\) such columns,
+since \(a_0\leq m\). The link choice joins all cores, and the
+main component has ordinary column cap at least \(a_0+12\).
+Its minimum difference is at most \(-(a_0+11)\); other
+potential positive contributions are at most \(a_0\), so \(l\leq0\).
+
+If \(a_0\leq2\) and \(b_0\geq1\), pick a detached/empty column.
+An empty one contributes \(-L\leq-11\); a detached active one
+has ordinary cap at least ten, hence its component minimum is
+at most \(-9\). The other possible positive contributions are
+at most \(a_0+3\leq5\), from detached row-only components,
+empty rows, and at most three core components. Thus \(l\leq0\).
+
+If \(a_0=1\) or \(2\) and \(b_0=0\), outside-\(N\) columns
+again merge all cores. There are no empty columns and all active
+columns are in the main component. Each core row has a zero in
+\(N\), so the sum of ordinary column caps over positive-zero
+columns in \(N\) is at least \((r-2|N|)/2\geq3/2\), hence at
+least two. The main minimum is at most \(-1\), and \(l\leq
+a_0-1\leq1\); even parity gives \(l\leq0\).
+
+Finally if \(a_0=b_0=0\), every active vertex belongs to a core
+component. If there is one component, the total parity is zero
+and no triples are necessary. Otherwise some positive-zero column
+misses a final core component. For if all such columns saw every
+final component, there must be at least two: if just one, every
+core row has its zero there, so it sees none. No such column can
+be odd, for then all cores already joined. At most one was used
+as a two-color link (otherwise all three base cores merged);
+another such column could join two final cores, contrary to
+maximality. A positive-zero column missing a component is zero
+on at least seven core rows, so its ordinary cap is at least
+three and its component minimum at most \(-2\). The other at most
+two components each contribute at most \(+1\). Again \(l\leq0\).
+
+This proves the parity interval condition for every triple-cut
+failure, and therefore the stronger \(3L\) bound in that case.
+Together with the cover route and Lemma~\ref{support}, all
+zero-sum even matrices have support at most \(3L+1\).
+
+\subsection{Matching lower bounds}
+Every representation with \(K\) terms has label budgets \(k_g\)
+with sum \(K\), and line sum \(\sum_g k_g g=s\).
+The binary projection killing \(g\) requires at least one
+occurrence of one of the other two labels at every projected
+nonzero cell. Thus \(K-k_g\) is at least every projected line
+degree; if equality holds, all such occurrences are consumed
+on those cells. In a constant nonzero line, each nonsingleton
+cell uses at least two terms. These elementary facts apply even
+to raw lists with repetitions.
+
+\paragraph{Even sharp family.}
+For \(n=2L\geq6\), take first two rows
+\((b,\ldots,b,c)\), \((c,\ldots,c,b)\), and \(n-2\)
+copies of \((a,\ldots,a,0)\), all with common sum \(a\).
+Projection gives \(k_b+k_c\geq n\) and
+\(k_a+k_c,k_a+k_b\geq n-1\); the latter two are odd.
+If \(K\leq3L\) then one of these odd pairs equals \(n-1\),
+else \(2K\geq n+2(n+1)>6L\). Suppose \(k_a+k_c=n-1\).
+In each first \(n-1\) column all \(a,c\) occurrences are consumed
+at projected nonzero cells. Its unique \(b\)-cell, in the first
+row, needs a \(b\) occurrence. Hence \(k_b\geq n-1\), but
+\(k_b=K-(n-1)\leq L+1<n-1\). The other tight pair is symmetric.
+This gives \(3L+1\), attaining the upper bound.
+
+\paragraph{Odd lower for all \(L\geq2\).}
+Use a zero row followed by \(2L\) copies of the row
+\((a,\ldots,a,b,c)\), with \(2L-1\) copies of \(a\).
+All sums are zero and each nonzero label occurs as a column label.
+A column of label \(g\) on its \(2L\) nonzero entries gives
+\(K+k_g\geq4L\), so \(K\geq3L\).
+For \(K=3L\) all \(k_g=L\); saturation leaves no occurrences in
+the zero row, impossible. At \(K=3L+1\), the budgets all have
+parity \(K\), all are at least \(L-1\), and up to relabelling
+are either \((L+3,L-1,L-1)\) or \((L+1,L+1,L-1)\).
+A tight label \(g\) of budget \(L-1\) forces all its own tokens
+as singleton in its columns and all remaining nonzero cells
+as pairs of the other two labels; those other budgets must
+be equal. This excludes the first profile.
+In the second let \(t\) be the tight label. Its columns leave
+no tokens for the zero row. In a nontight label \(g\) column,
+the zero row can use at most two tokens, either zero or an
+identical pair. If it uses two, the other cells saturate the
+singleton bound, and the pair cannot have label \(g\).
+The other two labels must then have equal remaining budgets,
+so the pair is of the other nontight label, not \(t\).
+Hence no \(t\) token occurs in the zero row although \(k_t=L-1>0\).
+This contradiction proves \(K\geq3L+2\).
+
+\paragraph{Odd sharp family from \(n=19\).}
+For \(L\geq9\) choose positive integers \(d_a,d_b,d_c\)
+summing \(2L\), each at most \(L-3\); balanced integers work
+since \(\lceil2L/3\rceil\leq L-3\).
+Take the first three rows \((g,\ldots,g,0)\) for \(g=a,b,c\),
+and all \(2L-2\) other rows equal to \((D,\sum D)\),
+where \(D\) has \(d_g\) copies of each \(g\).
+All sums are zero. For each \(g\), at least \(2L-d_g\geq L+3\)
+columns have unique \(g\) in its designated row and \(2L\)
+other nonzero entries. Projection gives \(K-k_g\geq2L\)
+for all three labels, with each pair sum even.
+If \(K\leq3L+2\), at least one pair is tight, else
+\(2K\geq6L+6\). For a tight \(g\), its unique cells in the
+designated row require at least \(L+3\) occurrences of \(g\),
+whereas \(k_g\leq L+2\). This excludes every shorter representation.
+The odd upper bound now gives equality.
+
+\subsection{Small orders and exact finite certificates}\label{small}
+For \(n=1,2\) the values follow from the permutation dictionary
+directly. At \(n=3\), Theorem~\ref{thm:three} gives the exact maximum
+\(6-\lceil6/4\rceil=4\), without repeating the six-coefficient proof.
+
+At order four use compact coordinates (top-left \(3\)-square
+and common sum), bijective with \(\F^{10}\). The exact
+include/exclude dynamic programme starts at zero and, for each
+of the 24 permutations, either leaves a state unchanged or
+adds that permutation times one nonzero coefficient, at cost
+one. Induction over permutations proves exact minimal distinct
+support. The complete finite histogram of its \(4^{10}\) states is
+\[
+ (1,72,2322,41940,347673,597276,59292).
+\]
+Its largest nonzero layer is six. The independent small-rank
+and Cayley computations retained with the proof give the same
+diameter; the displayed histogram is the exact DP output.
+
+At order five, normalize the common sum to zero or \(a\).
+By row and column permutations choose a lexicographically
+least flattened representative of every orbit. Its rows and
+columns are both lexicographically sorted. Enumerating all
+doubly sorted matrices suffices, even if an orbit occurs more
+than once. At fixed sum there are 256 row words; enumerate
+four nondecreasing rows, discard a column-order violation
+when their prefixes first differ, and complete the fifth row
+from the prescribed column sums. The last row has the correct
+row sum automatically; check both sorted orders.
+For each such input, enumerate admissible row words of the
+binary lift for the fixed cap. Search recursively over row
+choices, intersecting each column's admissible lift-word set
+with the selected bit. This is exact: a completed row assignment
+has all column bits fixed and survives exactly when it satisfies
+every cap and parity. There is no numerical solver or node
+cutoff. The results are:
+\[
+\begin{array}{c|r|c}
+s&\text{doubly sorted matrices}&\text{valid fixed cap}\\ \hline
+0&1,434,830&(2,2,4)\\
+a&1,423,046&(2,3,3)
+\end{array}
+\]
+Both exhaustive implementations agreed on the counts and on
+validity of the cap in every case. The odd analytic lower gives
+eight. These are counts of doubly sorted matrices, not orbit
+counts. Full finite source and replay logs accompany the
+manuscript; these computations are not extrapolated to larger
+orders.
+
+\subsection{Scope, evidence and unresolved cases}
+Combining the lower and upper proofs establishes Theorem~\ref{main}.
+The six intervals, in increasing order of size, are
+\[
+\begin{array}{c|rrrrrr}
+n&7&9&11&13&15&17\\ \hline
+\text{lower}&11&14&17&20&23&26\\
+\text{upper}&12&15&18&21&24&27
+\end{array}
+\]
+The local supplementary proofs and executable evidence include
+the exact degree-cap equivalence, the constructive matching
+routines, the exhaustive small-order runs, and original-matrix
+checks of the even triple-cut case in both orientations, including
+detached and empty vertices and the exceptional terminal.
+The infinite proofs do not use empirical coverage as a substitute
+for their quantified arguments.
+
+\section{Coefficient-group inclusion and extension}\label{sec:inclusion}
+The signed integer/rational support dichotomy and the underlying
+saturated flat census at order four are due to the external
+pinned source \cite{donor}. Its isolated eight-permutation
+flat at order five is also used below. Our contribution here
+is an independent integer-only replay, the group-inclusion
+implication, and an explicit finite coefficient-group witness
+with both supports determined exactly. We distinguish these
+from the cited integer/rational result. The public question
+about positive coefficients is separate from signed support.
+No claim of worldwide priority or positive-coefficient equality
+is made.
+
+\subsection{The complete rational flat census at order four}
+Let \(\mathcal P\) be the 24 integral permutation columns in
+the compact coordinates of order four. A flat \(W\) is a
+rational subspace spanned by a subset of \(\mathcal P\).
+Its saturated lattice is \(\Lambda_W=W\cap\mathbb Z^{10}\).
+
+\begin{lemma}\label{sat}
+Every such flat of rank \(r\) has a basis consisting of \(r\)
+permutation columns which generates \(\Lambda_W\) over the
+integers.
+\end{lemma}
+\begin{proof}[Exact finite proof and independent replay]
+The external source \cite{donor} proves the assertion by modular
+rank and Smith-minor tests. We verify it independently with
+primitive integer quotients, without choosing a prime or using a
+bound on minors. The following is the complete enumeration
+algorithm and its invariant.
+
+At the zero flat take the identity quotient map. At any reached
+flat \(W\) of rank \(r\), store the images of all 24 columns
+under a surjective integer map
+\[
+ q_W:\mathbb Z^{10}\longrightarrow\mathbb Z^{10-r},
+ \qquad \ker q_W=\Lambda_W ,
+\]
+where the kernel has a permutation basis. The zero-image mask
+identifies \(W\), since a flat is spanned by the columns in it.
+For every column \(P\) with nonzero image \(v=q_W(P)\), compute
+the greatest common divisor \(h\) of the absolute coordinates
+of \(v\), and normalize \(v/h\) by choosing its first nonzero
+entry positive. Group the nonzero columns by their resulting
+primitive direction. Each direction is exactly one rational
+rank-one extension of \(W\); its closure mask consists of the
+old mask and all columns in the direction group. Distinct
+directions cannot give the same extension. Every rank-one
+extension is obtained by adding at least one of these columns.
+
+If a group contains a column with \(h=1\), it supplies a
+primitive extension of the stored lattice basis. To obtain
+the new quotient, apply unimodular Euclidean row operations
+to the quotient coordinates taking that column to a signed
+first unit vector. More explicitly, on two coordinates
+\(a,b\) choose \(u,v\) with \(ua+vb=g=\gcd(a,b)>0\).
+The matrix
+\[
+ \begin{pmatrix}u&v\\-b/g&a/g\end{pmatrix}
+\]
+has determinant one and takes \((a,b)\) to \((g,0)\).
+After all such operations the primitive column has first
+coordinate \(1\) or \(-1\), all other coordinates zero.
+Drop the first coordinate. The new quotient is surjective;
+its kernel is the old kernel plus the chosen column's integral
+multiples, and it is saturated. Check that the zero-image mask
+is exactly the predicted closure. This inductively supplies a
+permutation basis. The choice of quotient coordinates is
+immaterial: a unimodular change preserves primitiveness and
+rational proportionality.
+
+At each rank enumerate all direction groups of all reached
+flats, record every resulting closure mask, and retain a
+primitive quotient for each distinct child admitting one.
+Check that every recorded child is retained. Completeness
+follows by induction: remove a column from a rational basis
+of any nonzero flat to obtain a flat of rank one less. All
+rank-one extensions of all predecessor flats are enumerated.
+Thus an extension lacking a primitive column cannot be
+silently skipped. Exact checked integer arithmetic gives:
+\[
+\begin{array}{r|r|r}
+r&\text{distinct flats}&\text{with primitive basis}\\ \hline
+0&1&1\\
+1&24&24\\
+2&276&276\\
+3&1970&1970\\
+4&9528&9528\\
+5&31372&31372\\
+6&66609&66609\\
+7&79086&79086\\
+8&43482&43482\\
+9&7813&7813\\
+10&1&1
+\end{array}
+\]
+The complete census has 240,162 flats, agreeing with the
+external result at every rank. In fact every parent-to-child
+direction group in this replay had a primitive representative,
+a stronger flag property. The C\# implementation uses checked
+64-bit integer Euclidean operations, and a Python wrapper checks
+the exact source pins and all counts. No floating calculation
+or missing flat is admitted. This establishes the lemma by
+finite exhaustive proof.
+\end{proof}
+
+\subsection{Universal preservation under group inclusions}
+\begin{theorem}\label{incl}
+For every injective homomorphism \(\iota:H\to G\) of abelian
+groups, and every semi-magic square \(A\) over \(H\) of order
+\(n\leq4\), one has \(\beta_H(A)=\beta_G(\iota A)\).
+\end{theorem}
+\begin{proof}
+Identify \(H\) with its image in \(G\). A representation over
+\(H\) remains valid over \(G\), giving one inequality. For the
+reverse, take any \(k\)-term representation over \(G\) at
+order four. Its integer permutation columns span a rational
+flat \(W\) of rank \(r\leq k\). By Lemma~\ref{sat}, choose a
+permutation basis \(P_1,\ldots,P_r\) of the saturated lattice.
+Extend it to a unimodular integer basis of \(\mathbb Z^{10}\):
+a saturated subgroup has torsion-free quotient and a free
+complement. The inverse coordinate transformation is integral
+and acts on \(G^{10}\) and \(H^{10}\) by group addition and
+integer multiplication. Every original selected column has
+zero complement coordinates, hence \(A\) has zero complement
+coordinates in \(G\). All its coordinates in the new basis
+belong to \(H\), and by injectivity the complement coordinates
+are zero in \(H\). Thus the first \(r\) permutation columns
+give an \(H\)-representation. No division in \(H\), assumption
+of field coefficients, or split subgroup is used.
+
+For smaller orders embed every selected permutation by appending
+an identity block to obtain order four, and append the common
+sum times the identity block to \(A\). In the rational span of
+these embedded columns every cross-block and added off-diagonal
+entry is zero. Every order-four permutation in this flat is
+therefore the same type of identity-block embedding. The
+saturated-basis argument produces an \(H\)-representation on
+such columns; restricting to the original block proves the
+same inequality. This argument uses the particular chosen flat,
+not an unproved assertion about support under arbitrary
+matrix-size embeddings.
+\end{proof}
+\begin{corollary}
+At order at most four, support depends only on the subgroup
+generated by the matrix entries, not on the ambient coefficient
+group. In particular for finite abelian groups \(H\leq G\),
+the maximum support at any fixed order at most four is
+nondecreasing under inclusion.
+\end{corollary}
+This conclusion is stronger than preserving only support ten
+at order four. A quotient map, by contrast, cannot increase
+the support of an individual matrix at any order, since it
+projects an actual representation.
+
+\subsection{A finite-group counterexample at every larger order}
+Use the eight order-five permutation matrices \(P_j\) in
+the order
+\[
+ 53124,\ 23451,\ 52314,\ 25413,\ 15342,\ 34521,\ 34152,\ 12543 .
+\]
+This particular flat is from \cite{donor}. Here a digit string
+specifies the column of the one in each successive row.
+Every occupied cell is used exactly twice, and
+\[
+ A_0=\tfrac12\sum_{j=1}^8P_j
+ =\begin{pmatrix}
+1&1&1&0&1\\0&1&1&1&1\\1&0&1&1&1\\
+1&1&0&1&1\\1&1&1&1&0
+\end{pmatrix}.
+\]
+The eight columns are independent over \(\mathbb F_3\):
+The minor using row-major indices
+\[
+0,1,2,4,6,7,10,12
+\]
+has determinant \(2\) up to sign. Direct modulo-three
+elimination also gives rank eight.
+
+Their span \(W_3\) over \(\mathbb F_3\) contains no other
+permutation columns. Indeed, all eight satisfy the zero
+constraints \(x_{14}=x_{21}=x_{32}=x_{43}=x_{55}=0\),
+the four equalities
+\[
+ x_{11}=x_{44},\quad x_{12}=x_{34},\quad
+ x_{13}=x_{24},\quad x_{15}=x_{54},
+\]
+and \(x_{23}+x_{41}=x_{12}+x_{15}\).
+These equalities have the same meaning on binary entries
+over \(\mathbb F_3\) as over the integers: for the last
+constraint the difference is between \(-2\) and \(2\).
+The first nine constraints leave the eight listed permutations
+and \(13542,34512\); the latter two violate the last constraint.
+This finite list is independently checked by enumerating all
+120 original permutations, also testing actual membership in
+\(W_3\). On the binary side the linear functional
+\(x_{11}+x_{22}+x_{33}\) annihilates each \(P_j\) modulo two,
+but has value one on \(A_0\) modulo two. Hence \(A_0\bmod2\)
+is not in their binary span.
+
+\begin{theorem}\label{gap}
+For every \(n\geq5\) there exist finite abelian groups
+\(H=C_2\times C_3^8\), \(G=C_4\times C_3^8\), an inclusion
+\(\iota:H\to G\), and a semi-magic square \(A\) with
+\(\beta_H(A)=9\), \(\beta_G(\iota A)=8\).
+\end{theorem}
+\begin{proof}
+First take \(n=5\). Define the entries of \(A\) by its nine
+coordinate slices: binary slice \(A_0\bmod2\), and eight
+ternary slices \(P_1,\ldots,P_8\) modulo three. Its common
+sum is \((0,1,\ldots,1)\). Embed the first factor by doubling
+\(C_2\to C_4\), leaving the eight ternary factors unchanged.
+The image has the eight-term representation with coefficient
+\((1,e_j)\) on \(P_j\), where \(e_j\) is the corresponding
+ternary unit vector. Its ternary slices have rank eight, so
+no shorter representation over \(G\) is possible.
+
+If \(A\) had at most eight terms over \(H\), the ternary
+slice span would force exactly eight independent permutation
+columns spanning \(W_3\). Its only permutation columns are
+the displayed eight. Their binary span does not contain
+\(A_0\bmod2\), a contradiction. Thus \(\beta_H(A)\geq9\).
+
+To attain nine, use the nine columns \(Q_i\), in the order
+\[
+ 12543,\ 15342,\ 23451,\ 25413,\ 34152,\ 34521,\
+ 42153,\ 42351,\ 52314 .
+\]
+For the binary coordinate use coefficients
+\((0,1,1,0,0,1,1,1,1)\); their direct sum is \(A_0\bmod2\).
+For the first ternary slice \(P_1=53124\) use coefficients
+\((2,1,1,2,2,1,2,1,1)\) on these nine columns; direct
+addition modulo three gives \(P_1\).
+Every other \(P_j\) is itself one of the \(Q_i\), so use
+its unit coefficient. Combining these slices gives a
+nine-term representation over \(H\), proving equality.
+The verifier independently enumerates the ternary coefficient
+vectors and checks every original cell, not merely ranks.
+
+For \(n>5\), append an identity block to each \(P_j,Q_i\)
+and use the half-sum of the embedded eight matrices for
+the binary slice. This keeps both upper constructions:
+the binary coefficient sum on the nine columns is even,
+and each ternary coefficient sum is one modulo three.
+The eight embedded ternary columns remain independent.
+Any order-\(n\) permutation column in their ternary span
+has zeros in all cross-block and added off-diagonal cells,
+so must fix every added position, and its original block is
+one of the eight columns in \(W_3\). Thus the same binary
+functional on the original three diagonal entries excludes
+every eight-term \(H\)-representation; the ternary rank still
+excludes seven over \(G\). The result holds for every \(n\geq5\).
+\end{proof}
+
+Together Theorems~\ref{incl} and \ref{gap} characterize exactly
+the orders for which every abelian group inclusion preserves
+permutation support. The finite groups in the counterexample
+are fixed independently of \(n\); no growing modulus or
+asymptotic limit is needed. This does not imply a decrease
+of the \emph{maximum} support under these inclusions: the
+counterexample concerns individual matrices.
+
+\subsection{Stochastic support bounds for finite extensions}\label{sec:extension}
+For a finite abelian group \(L\), let \(X_L\) be the permutation
+support of a uniformly random semi-magic square of order \(n\)
+over \(L\), without restricting the common sum.
+\begin{theorem}\label{thm:extension}
+If \(0\to K\to G\overset{\pi}{\to} H\to0\) is an exact sequence of
+finite abelian groups, there is a coupling in which \(X_H\) and \(X_K\)
+are independent and
+\[
+ X_H\leq X_G\leq X_H+X_K
+\]
+almost surely. In particular,
+\[
+ M_H(n)\leq M_G(n)\leq\min\{(n-1)^2+1,M_H(n)+M_K(n)\}.
+\]
+For every finite abelian subgroup \(H\leq G\), the support distribution
+over \(H\) is stochastically dominated by that over \(G\); hence
+\(M_H(n)\leq M_G(n)\) for all \(n\), even though pointwise support
+preservation under inclusion fails at \(n\geq5\).
+\end{theorem}
+\begin{proof}
+Put \(D=(n-1)^2+1\). Compact coordinates identify the spaces of
+semi-magic squares with \(G^D,H^D,K^D\), compatibly with coefficient
+homomorphisms. Sample \(A\) uniformly over \(G^D\), and let
+\(B=\pi(A)\). Every fibre has size \(|K|^D\), so \(B\) is uniform.
+For each \(B\) fix one shortest permutation representation and
+choose lifts in \(G\) of its coefficients, yielding a matrix \(L(B)\).
+Then \(C=A-L(B)\) belongs to \(K^D\). Conditional on every \(B\),
+the translation \(A\mapsto C\) bijects the projection fibre with
+\(K^D\); hence \(C\) is uniform and independent of \(B\).
+Projection of a representation cannot increase its support, giving
+\(\beta_H(B)\leq\beta_G(A)\). The chosen lift of \(B\) and an optimal
+representation of \(C\) combine to represent \(A\) using at most
+\(\beta_H(B)+\beta_K(C)\) terms; merging repeated permutations and
+removing zero coefficients cannot increase their number.
+This proves the coupling. Taking maxima and using the integral basis
+bound gives the displayed inequalities.
+
+A finite abelian subgroup is isomorphic to a quotient of the ambient
+group: restriction of characters from \(G\) to \(H\) is surjective,
+since every character of a subgroup of a finite abelian group
+extends to the group, and each finite abelian group is isomorphic
+to its character dual. Thus the quotient inequality also gives
+the stated subgroup monotonicity.
+\end{proof}
+If \(K\ne0\), the lower tail inequality is strict at every integer
+threshold \(1\leq j\leq n\). Indeed, choose \(a\in K\setminus\{0\}\)
+and complete a first row consisting of \(n\) copies of \(a\) to a
+semi-magic square over \(K\) of common sum \(na\), using compact
+coordinates. For \(n=1\) use the matrix \((a)\). Its support is at
+least \(n\) even over \(G\), since a permutation contributes to only
+one cell of the first row; its projection is zero. That matrix has
+probability \(|G|^{-D}\) in the coupling, proving the strict lower
+tail bound. It does not imply strictly increasing diameters.
+The exact original-matrix replay on split and nonsplit extensions
+at orders two and three checked 33,473 states, including all
+projection-fibre pairs and actual shortest-coefficient lifts.
+The finite replay is a regression of the general argument.
+
+\subsection{Strict lower bounds over cyclic order five}
+We retain an independent lower-bound result for the unrestricted
+maximum \(M_{C_5,s}(n)\) at common sum \(s\).
+\begin{theorem}\label{five}
+For the additive cyclic group of order five,
+\begin{align*}
+ M_{C_5,s}(5k+2)&\geq8k+4 &&(k\geq2,\ s\ne0),\\
+ M_{C_5,s}(5k+3)&\geq8k+6 &&(k\geq10,\ s\ne0),\\
+ M_{C_5,0}(5k+4)&\geq8k+7 &&(k\geq1).
+\end{align*}
+These unrestricted lower bounds also transfer to the maximum
+over every finite abelian group of order divisible by five.
+\end{theorem}
+\begin{proof}
+Use a row of label \(g\in\{1,2,3,4\}\) with \(n-1\)
+copies of \(g\) and final entry \(f_g=s-(n-1)g\).
+Choose positive multiplicities \(c_g\) of these rows, with
+\(\sum c_g=n,\ \sum gc_g=s\) in \(C_5\). All column
+and row sums are \(s\).
+Any \(T\)-term representation, with \(k_g\) occurrences of
+coefficient \(g\) in each line, satisfies
+\[
+ T+k_g\geq2(n-1)+{\bf1}_{f_g\ne0}+{\bf1}_{f_g=g}.
+\]
+Indeed a singleton at a prefix cell must be \(g\); all
+nonsingleton cells need at least two tokens. When the last
+entry is also \(g\), apply the same bound to the entire row.
+
+For \(n=5k+r\) exclude total at most \(8k+R\) by checking
+the totals \(T=8k+t\) for \(t=R,R-1\). All smaller totals
+can be padded to these by cancelling opposite pairs on a
+permutation. Write \(k_g=2k+\delta_g\); the necessary offsets
+are exactly the finite list satisfying
+\[
+ \sum_g\delta_g=t,\quad \sum_g g\delta_g=s\pmod5,\quad
+ \delta_g\geq 2(r-1)+{\bf1}_{f_g\ne0}+{\bf1}_{f_g=g}-t .
+\]
+We may keep negative hypothetical \(k_g\) as extra candidates;
+excluding them cannot remove a real representation.
+
+For a vector \(u\) of nonnegative occurrences in a
+\(g\)-valued prefix cell, let
+\(e_g(u)=\sum u+u_g-2\). This is nonnegative.
+Write \(h=3g\bmod5\) and let \(a,b\) be the other two labels
+apart from \(g,h\), so \(a+b=g\).
+The exact zero-excess possibilities are singleton \(g\),
+pair \(a,b\), and double \(h,h\). Their signature
+\(S_g(u)=(u_a-u_b,u_h\bmod2)\) is zero.
+If \(v\) is the last-cell occurrence vector in that row,
+its value is \(f_g\), and total prefix excess is
+\[
+ E=t+\delta_g-2(r-1)-\sum v-v_g .
+\]
+It must be nonnegative. Enumerate every \(v\geq0\) with
+these conditions (finite because of the inequality for \(E\)).
+For each positive excess \(w\leq E\), enumerate all cell
+vectors of residue \(g\) and excess \(w\), each of length
+at most \(w+2\), and collect their signatures in \(D_w\).
+In \(\mathbb Z\times C_2\) define the finite recursion
+\[
+ F_0=\{(0,0)\},\qquad F_e=\bigcup_{w=1}^e(F_{e-w}+D_w).
+\]
+Every actual row has \(S_g(\delta-v)\in F_E\):
+zero-excess prefix cells contribute zero, and all other
+cells contribute their positive excess and signature.
+The common \(2k\) cancels from the difference and is even.
+Let \(L_g\) consist of all \(v\) meeting these necessary
+conditions. No claim that these conditions suffice for
+a row or matrix lift is needed.
+
+An empty \(L_g\) excludes a profile. Otherwise every actual
+last column must satisfy, for any integer weight vector \(w\),
+\[
+ w\cdot(2k{\bf1}+\delta)
+ \ \leq\ \sum_{g=1}^4 c_g\max_{v\in L_g}w\cdot v .
+\]
+This follows because the last column has exactly the prescribed
+coefficient budgets. The table below lists every surviving
+offset, the weight vector, its four computed row maxima, and
+the positive difference between the two sides. All values
+come from the finite recursion just given; the table can
+be checked by exact finite integer enumeration without a
+linear programming solver. Other profiles have an empty
+row option.
+For \(r=2,\ s=1,\ R=3,\ c=(1,5k-1,1,1)\), four profiles
+occur, one empty and the three surviving below.
+\[
+\begin{array}{r|r|r|r}
+\delta&w&\text{maxima}&\text{gap}\\ \hline
+(-1,1,2,1)&(-1,0,1,0)&(0,0,1,0)&2\\
+(0,0,1,2)&(0,0,0,-1)&(0,-1,0,0)&3k-3\\
+(1,1,1,0)&(1,1,0,1)&(1,1,2,1)&k-1
+\end{array}
+\]
+For \(r=3,\ s=1,\ R=5,\ c=(9,1,5k-8,1)\), there are
+eleven profiles, five empty and six surviving.
+\[
+\begin{array}{r|r|r|r}
+\delta&w&\text{maxima}&\text{gap}\\ \hline
+(0,1,2,2)&(1,-1,1,-1)&(-1,2,0,1)&5\\
+(0,2,0,3)&(0,0,1,0)&(0,1,0,2)&2k-3\\
+(1,2,2,0)&(1,-1,1,-1)&(-1,3,0,1)&6\\
+(1,3,0,1)&(0,0,1,0)&(0,2,0,1)&2k-3\\
+(2,1,1,1)&(0,1,0,0)&(2,1,0,1)&2k-19\\
+(2,2,-1,2)&(0,0,0,1)&(1,3,0,0)&2k-10
+\end{array}
+\]
+For \(r=4,\ s=0,\ R=6,\ c=(5k+1,1,1,1)\), the two
+profiles both survive.
+\[
+\begin{array}{r|r|r|r}
+\delta&w&\text{maxima}&\text{gap}\\ \hline
+(1,2,2,1)&(0,-1,0,0)&(-1,0,0,0)&3k-1\\
+(2,1,1,2)&(1,0,0,0)&(0,0,1,1)&2k
+\end{array}
+\]
+All multiplicities have the required sum and group sum on
+the stated ranges, and all gaps are strictly positive.
+Thus every shorter raw budget is excluded. Multiplication
+by a nonzero scalar transfers \(s=1\) to each nonzero sum.
+
+For any finite abelian \(G\) of order divisible by five,
+there is a surjection \(G\to C_5\). Lift the compact coordinates
+of each original example arbitrarily, including its common
+sum, and complete the remaining entries by subtraction.
+A representation over \(G\) would project to a representation
+over \(C_5\) with no greater support. Hence the lower bounds
+transfer to the unrestricted maximum. This uses a quotient,
+not an invalid general subgroup-preservation claim.
+\end{proof}
+
+The middle bound improves the earlier local unrestricted
+\(8k+5\) hub lower by one on the indicated infinite range;
+the first and third improve the earlier local scalar bounds
+\(8k+3,8k+6\), respectively. They are strict finite lower
+bounds relative to those precise baselines, not a claimed
+improvement of all external sources or the known fixed-group
+asymptotic. The prior exact certificate script independently
+checks the row signature recursion and all eleven weighted
+profiles and six empty-profile exclusions. There is no
+matching unrestricted upper asserted for these families.
+
+\subsection{Evidence and limitations}
+The independent all-rank replay is frozen with the exact source
+and external commit pins. The finite-group witness is separately
+checked on all 120 order-five permutations, direct binary and
+ternary arithmetic, and actual reconstructions at orders
+5, 6, and 9. The extension proof, not sample extrapolation,
+handles all other orders. The fixed-size subgroup theorem
+is conditional on a complete exact finite computation at
+order four, whereas the larger-order construction is explicit.
+The cyclic-order-five certificate is a finite integer proof
+of the stated infinite lower ranges. No global maximum formula
+for all finite groups is asserted.
+
+\section{Five-element field: exact cases and upper bounds}
+Throughout this section the coefficient group is the additive group of
+\(\mathbb F_5\). Put \(d=\max_v d_v\), the maximum number of nonzero
+entries on any row or column, and write \(d=5k+r\), \(0\le r<5\).
+
+\begin{theorem}\label{thm:f5}
+For every semi-magic square \(A\) with common sum \(s\),
+\[
+ \beta_{\mathbb F_5}(A)\le 8k+c_r+[s\ne0],
+ \qquad (c_0,c_1,c_2,c_3,c_4)=(8,8,10,12,14).
+\]
+At order five the maximum is exactly eight for each common sum.
+For \(n=5k\), \(k\ge1\), the zero-sum maximum lies in
+\([8k,8k+8]\). The latter interval is not asserted to be sharp
+at both ends.
+\end{theorem}
+\begin{proof}
+First suppose \(s=0\). Regard nonzero cells as edges of a bipartite
+graph, with labels \(a=1,2,3,4\). At each vertex write the counts
+\(d_a=5q_a+t_a\), with \(0\le t_a<5\) and \(\sum a t_a=0\bmod5\).
+The finite local calculations below use precisely the 125 such
+residual profiles, not an enumeration of matrices of unbounded order.
+
+On each edge of label \(a\), start with fractional selection \(a/5\).
+At each vertex choose a binary laminar tree on the four classes,
+imposing floor and ceiling quotas on every node. The root is integral.
+Represent these bounds by arcs in a bipartite circulation, with unit
+capacity for each original cell. The fractional circulation is the
+average of five integral circulations. Indeed, for an integral
+numerator \(H\) of a remaining average of \(m\) copies and integer
+bounds \(l,u\), an integral circulation exists with bounds
+\(\max(l,H-(m-1)u)\), \(\min(u,H-(m-1)l)\): \(H/m\) is feasible.
+Subtract this circulation and induct on \(m\).
+Thus the five selections \(X\) are actual simultaneous row and
+column choices. The signed integer array \(B=A-5X\) has zero margins.
+
+Use the signed palettes below; labels 3 and 4 stand for \(-2,-1\).
+\[
+\begin{array}{c|c|c|c}
+ B_{ij}&\text{low}&\text{high}&\text{high fraction}\\\hline
+ 1&1&2,4&3/6\\
+ 2&1,1&2&4/6\\
+ -1&1,3&4&3/6\\
+ -2&3&4,4&2/6
+\end{array}
+\]
+For \(3,4,-3,-4,0\) the respective fixed palettes are
+\((1,2),(2,2),(3,4),(3,3),()\).
+Every palette represents the signed integer exactly.
+Five cells of any one original label contribute integral shifts
+to both selection quotas and exactly two occurrences of each
+nonzero label in the second fractional selection.
+
+Here are the finite certificate conditions and their global
+implication. Denote the four optional high-selection numerators by
+\(f=(3C_1,4C_2,3C_{-1},2C_{-2})\), where \(C_b\) counts the signed
+entries on a line. For the all-low occurrence counts \(c^{(0)}\) put
+\(Z=6(c^{(0)}_2-c^{(0)}_3)+\sum f_i\). Totals of \(Z\) agree on the
+two sides. Use neutral palettes \(P=(4,4,2)\), \(N=(1,1,3)\).
+
+For residues \(0,1,2,4\), the certified caps for opposite pairs are
+\(2k+U,2k+V\) with \((U,V)=(2,2),(2,2),(3,2),(4,3)\).
+For each residual profile choose a first tree. For every allowable
+first residual state choose an integer interval \([l,u]\); for every
+integer \(R\) in it there is a second tree with fractional high and
+neutral numerators
+\[
+ (4f_1,4f_2,4f_3,4f_4,R-2Z,-R-2Z)/24.
+\]
+The negative neutral coordinate is implemented by complementing the
+selection. The intervals ensure nonnegative neutral masses. The
+finite check requires every integral second state satisfying the
+tree quotas to yield opposite-equal corrected counts within the two
+caps, after allowing for the full quintets and the conservative
+residual cap correction \(-2\lfloor(r-\sum t_a)/5\rfloor\).
+Enumerating all first-state multisets of size five with coordinate
+sum \((a t_a)_a\) gives the worst sum \(W(t)\) of the scores
+\(\max(l-p,p-u)\), where \(p=8\) except \(p=9\) for residue one.
+For residues zero, two and four the certified worst sums are
+nonpositive. For residue one their sum on each four-step orbit
+under \(t\mapsto(t_3,t_1,t_4,t_2)\) is nonpositive.
+
+Consequently, using a single global nonzero scalar when needed,
+one of the five integral first choices has total score at most zero.
+Both cross inequalities \(\sum_{\rm rows}l\le\sum_{\rm cols}u\)
+and \(\sum_{\rm cols}l\le\sum_{\rm rows}u\) follow. Select integer
+\(R\)'s in their intervals with a common total on the two sides.
+Transport the two nonnegative neutral numerator margins
+\(R-2Z,R+2Z\) across the entire bipartite array, splitting masses
+into pieces of capacity 24. Complement the negative selection.
+The second tree circulation now has a feasible fractional point,
+integer bounds and integral root quotas; choose an integral
+circulation. The certificate gives equal counts of opposite labels
+on every line, below the two stated caps. Add opposite pairs by
+integer transportation to reach the caps exactly. Each of the four
+regular bipartite multigraphs splits into perfect matchings by
+Hall's theorem. The total is at most \(8k+2(U+V)\).
+The global scalar, if used, is inverted in the coefficients.
+
+For residue three use the alternative second circulation on the
+four high classes alone, decomposing its fractional point into
+six integral choices by the same averaging argument. For its raw
+counts \(c\), let \(z=c_2-c_3\) and \(K=2k+3\). Since the signed
+margin is zero, \(c_1-c_4+2z=0\). Adding \(P,N\) occurrences makes
+opposite counts equal precisely when \(N=P+z\). They are all at
+most \(K\) precisely when
+\[
+ \ell=\max(0,-z)\le P\le
+ u=\min(\lfloor(K-c_1)/2\rfloor-z,K-c_3-z).
+\]
+For the residual calculation replace \(K\) by
+\(3-2\lfloor(3-\sum t_a)/5\rfloor\).
+For each first state and second tree require nonempty intervals
+for every second state. Enumerate all six-state multisets with
+sum \(f\); maximize the sum of
+\(F=\max(2\ell+z-1,1-2u-z)\).
+Minimize this worst sum over the second trees; call it \(V\).
+For each first tree maximize the sum of \(V\) over the five-state
+multisets with sum \((a t_a)_a\), and minimize over first trees.
+The resulting \(W(t)\) is finite for all 125 profiles and satisfies
+\[
+ W(t)+W(Rt)+W(R^2t)+W(R^3t)\le-4,
+ \quad R(t)=(t_3,t_1,t_4,t_2).
+\]
+This is an exact finite integer check: 432 selected first states,
+175 first mixtures, 1522 selected second states and 870 second
+mixtures. Choose one common scalar for the entire matrix by
+averaging the four totals of \(W\). Among the thirty physical
+choices at least one has total score at most zero. Since total
+\(z\) agrees on the two sides, this implies both cross interval
+inequalities. Choose compatible \(P\)-margins and then \(N=P+z\);
+transport both neutral palettes, then pad with opposite pairs.
+Hall decomposition gives at most \(4K=8k+12\).
+This explains why the finite calculation implies a bound on the
+original matrices rather than merely on individual lines.
+
+For \(s\ne0\), a matching in the nonzero support graph covers all
+vertices of maximum degree: pad to a \(d\)-regular bipartite
+multigraph and take any perfect matching, which cannot use a
+padding edge at such a vertex. Complete its original edges to a
+permutation \(Q\). Subtract \(sQ\). No maximum-degree line gains
+a nonzero cell, so the new degree is at most \(d\). Its sum is zero.
+The table is nondecreasing in \(d\), giving the extra cost one.
+
+At order five a separate exact finite upper calculation applies.
+At sum zero the 6,572,745 matrices in an exhaustive symmetry
+cover each have a balanced lift of two occurrences of each nonzero
+coefficient on every line. At normalized sum one all 12,793,441
+matrices in the corresponding cover have a lift with total budget
+at most eight. Multiplication by a nonzero scalar covers every
+other nonzero sum. To see coverage, take the lexicographically
+least matrix under row and column permutations, transposition
+and (at sum zero) nonzero scalar multiplication. Both rows and
+columns are sorted, and the first row is a minimum sorted
+normalized line word. At sum zero its base-five index is one of
+\(0,9,33,157,174,194,781,794,814\); the last three types can only
+occur in full-support matrices. At sum one the 25 sorted
+sum-one words suffice. Enumerate the next three nondecreasing
+rows subject to these minimum-word constraints; the last row is
+forced by column sums. Prefix column comparisons on ties preserve
+all doubly sorted matrices, and the final minimum-word checks
+complete the cover. The cover need not be orbit-unique.
+For sum one the recorded 29 intervals partition the first-word
+and next-row index domain exactly. The zero-sum case
+uses pair palettes, opposite-pair padding and full occurrence
+fallback; the nonzero-sum case uses the corresponding sum-one
+budgets and complete fallback. The finite certificates verify
+all entries and both sets of margins. Decomposition then gives
+the stated upper bound.
+
+For the zero-sum lower bound at \(n=5k\), take \(k\) constant rows
+of each label \(0,1,2,3,4\). For any representation with \(T\)
+terms and \(K_g\) of label \(g\ne0\), a constant \(g\)-row needs
+at least \(2n-K_g\) occurrences, so \(T+K_g\ge2n\).
+Summing over the four labels gives \(5T\ge8n\).
+For common sum one, use the following full-support rows:
+\(n-4\) copies of \((1^{n-1},2)\), then
+\((2^{n-1},3),(3^{n-1},4),(4^{n-2},1,3),(1^{n-2},4,4)\).
+All margins are one. The maximum multiplicities of labels
+are \(n-1,n-1,n-1,n-2\); the same occurrence argument gives
+\(T\ge8k-1\). Equality forces budgets
+\((2k,2k,2k,2k-1)\) and singleton exceptional cells in the
+first \(n-1\) rows. For \(k\ge2\) their last-column label-2
+count is \(5k-4>2k\). For \(k=1\) the last-column residual
+counts are \((2,1,0,0)\), leaving four singleton cells in
+the last row, three with label one but none of that budget
+remaining. Thus \(T\ge8k\), in particular eight at order five.
+\end{proof}
+
+\begin{theorem}\label{thm:affine}
+Let a zero-sum rectangle over \(\mathbb F_5\) have both dimensions
+\(R,C\) positive multiples of five and its rows lie on an affine
+line. There is a nonnegative occurrence lift with each of the
+four nonzero labels having row margin \(2C/5\) and column margin
+\(2R/5\). The same holds for a partition into such row blocks
+with zero column sums within each block. Hence in the corresponding
+square family of order \(5k\) the maximum support is exactly \(8k\).
+\end{theorem}
+\begin{proof}
+Write \(A_{ij}=b_j+x_i y_j\). For nonconstant \(x\) and nonzero
+\(y\), the margins imply \(\sum x_i=\sum y_j=\sum b_j=0\).
+Partition the \(x_i\) into zero-sum quintets using the
+Erdos--Ginzburg--Ziv theorem~\cite{egz}.
+Partition the column words \((b_j,y_j)\) into zero-sum blocks of
+size five or ten. To see the required zero-sum subsequence bound,
+the augmentation ideal of the group algebra
+\(\mathbb F_5[\mathbb F_5^3]\) is generated by three elements with
+fifth power zero, so its thirteenth power vanishes. For thirteen
+vectors \((1,b_j,y_j)\), the product of their \(1-g_j\) is zero.
+If no nonempty subproduct were the identity, its identity
+coefficient would be one, a contradiction. A nonempty zero-sum
+subsequence thus has length five or ten. Iterate, and split any
+reducible ten-word. The remaining shorter list has length five
+or ten and zero sum. Constant rows reduce to scalar quintets.
+
+Every resulting \(5\times5\) block has the balanced lift above.
+For \(5\times10\) blocks the finite certificate covers the
+three nonconstant scalar affine classes
+\((0,0,0,1,4),(0,0,1,1,3),(0,1,2,3,4)\); the 26 scalar
+quintets include one constant class. Each nonconstant class is
+checked against all 429,500 irreducible column multisets,
+generated from 48 affine orbit representatives, with exact
+set equality and literal row margins four and column margins
+two for every nonzero label. The constant class reduces to
+scalar zero-sum quintets. For a fixed scalar word \(x\), the physical symmetries of the
+certificate send \((b,y)\) to \((g(b+cy)+h,ga y)\), where
+\(x\mapsto ax+c\) preserves the scalar multiset and \(g\ne0\).
+Here \(h=0\) for the nonuniform palettes. In the strict pair
+palettes all five labels have uniform margins, so the change
+\(u\mapsto gu+h/2\) of each token implements the translation
+without changing the nonzero margins. General affine changes
+in two-dimensional parameter space are used only to enumerate
+the finite domain, not to infer physical equivalence.
+Concatenating lifts across the rectangles gives the claimed
+margins, including when several independent row blocks are
+concatenated. For a square use Hall decomposition. The constant
+rows in the preceding lower bound belong to this family.
+\end{proof}
+
+\section{Order-four saturation and finite group classification}
+\begin{theorem}\label{thm:saturation}
+For \(n\ge2\), \(D=(n-1)^2+1\), every finite abelian \(G\) with
+\[
+ |G|\ge\max\{2,\binom{n!}{D-1}\}
+\]
+has \(M_G(n)=D\). At \(n=4\) the exact uniform order threshold is
+170: every group of order at least 170 has maximum ten,
+whereas \(M_{C_{13}^2}(4)=9\).
+\end{theorem}
+\begin{proof}
+Every rational rank-\((D-1)\) span of permutation columns
+has a primitive integral normal. Any representation with fewer
+than \(D\) terms lies in the kernel of one such normal (extend
+the rational span to rank \(D-1\) by permutation columns).
+A primitive normal defines a surjective homomorphism
+\(G^D\to G\), so its kernel has size \(|G|^{D-1}\).
+There are at most \(\binom{n!}{D-1}\) such kernels, and all
+contain zero. Their union is strictly smaller than \(G^D\)
+under the stated condition (also for a single kernel).
+The integral basis upper bound proves equality.
+
+At order four the rank-nine normal bank has 7813 primitive
+normals up to sign. By the saturated-flat property established
+in the group-inclusion section, a vanishing normal is sufficient
+as well as necessary for a representation with at most nine
+terms. Thus testing all 7813 evaluations on a compact target
+is an exact saturation test. The uniform upper limit on the
+order of a nonsaturating group is a finite certificate: the
+integer witness of height 48 has all normal evaluations
+nonzero with absolute values at most 288, so every group with
+exponent at least 289 saturates. For the remaining groups up
+to the general normal-bank cutoff, direct witnesses and
+subgroup transfers cover every order from 170 onward.
+The finite witness library uses canonical invariant-factor
+chains. For rank at most three, exponent at most 288 and order
+at most 7813 there are 2344 types. The first 139 explicit
+or uniform donors, together with the ternary mixed-factor
+construction, cover 801; 267 additional verified targets and
+subgroup transfers cover 1838, leaving 506. Subsequent
+positive transfers reduce the remaining list to 238 of maximum
+order 173; sixteen further explicit positives reduce it to
+222 of maximum order 169. The complementary higher-generator-rank classification is
+as follows. For generator rank at least four the diameter is
+eight for \(C_2^4\), nine for
+\(C_2^3\times C_4,C_2^4\times C_3,C_2^5,C_2^6,C_3^4\),
+and ten otherwise. In particular every exception has order
+less than 170. For rank at least seven use the elementary
+subgroup \(C_p^7\). At ranks five and six use \(C_p^5\) for
+odd \(p\); for binary primary rank use \(C_2^4\times C_4\)
+or \(C_2^5\times C_m\) with \(m\) odd and at least three,
+unless the group is elementary binary. For primary rank four,
+the primes at least five are covered by the extension-field
+profile. The non-elementary binary cases contain
+\(C_2^2\times C_4^2\) or \(C_2^3\times C_8\), unless the
+binary component is \(C_2^3\times C_4\).
+The mixed cases use \(C_2^4\times C_m\) for odd \(m\ge5\),
+\(C_2^3\times C_4\times C_m\) for odd \(m\ge3\), and
+\(C_2^4\times C_3^2\); the remaining \(C_2^4\times C_3\)
+has exact diameter nine. For ternary primary rank four the
+non-elementary case contains \(C_3^3\times C_9\), and the
+elementary component with any coprime factor contains
+\(C_3^4\times C_m\) for some prime \(m\ne3\). The binary
+factor \(m=2\) has an explicit saturation witness; for odd
+\(m\ge5\) the retained mixed-group witnesses apply.
+The pure ternary group \(C_3^4\) has exact diameter nine.
+Each saturation donor is checked against all 7813 original
+integer normals, and transfers use the subgroup diameter
+monotonicity already proved. For the exceptions, the exact
+finite dual-space criterion is described below.
+Thus the finite coverage is not an extrapolation from sampled
+orders.
+For \(C_p^2\) with \(p=11,13\), the exact rank-nine test on
+pairs of compact vectors gives maximum nine. For the upper
+bound, extend a dependent pair to an independent pair and
+choose a basis of its span with first vector nonzero of sum
+zero. Enumerate its canonical orbits under the row, column,
+transpose and scalar actions; the independent orbit count
+checks exhaustiveness. For each first vector, only the
+normals vanishing on it need be considered for the second
+vector. In coordinates on the remaining space, each
+constraint forbids one value at its final nonzero pivot.
+Exact depth-first exclusion of all simultaneously avoiding
+choices proves that some normal vanishes. The lower
+certificate is an explicit nine-term witness excluding
+every eight-column subset. In particular order \(169\)
+does not saturate, establishing minimality of 170.
+\end{proof}
+
+For the finite catalogue below 170, 250 of the 324 isomorphism
+types have exact values in the retained classification; the
+remaining 74 have interval \([9,10]\). This is a coverage
+statement about a finite catalogue, not a complete formula.
+For example \(M_{C_5}(4)=M_{C_6}(4)=M_{C_7}(4)=7\).
+The latter values follow from exact breadth-first distance
+in the finite additive Cayley graph on compact coordinates
+with generators \(aP\) for all 24 permutations and all
+nonzero \(a\). Shortest distance equals minimum distinct
+support because repeated columns can be merged. Row and
+column permutations and coefficient units preserve distance;
+the orbit breadth-first enumeration marks each state exactly
+once and reaches all \(5^{10},6^{10},7^{10}\) states respectively.
+The largest occupied distance layer is seven in each case.
+
+\section{Further exact subdomains and remaining obstructions}
+The following results refine the open diameter questions without asserting
+that their unrestricted optima have been determined. Computational
+coverage counts refer to the indicated symmetry covers or partitions,
+not to fractions of all matrices or of a proof.
+
+\subsection{Four-element field at order seven}
+For a semi-magic \(7\times7\) matrix over \(\mathbb F_4\) with sum
+\(s\), put \(B=A-sJ\). The maximum over matrices with
+\(\operatorname{rank}_{\mathbb F_4}B\le3\) is eleven, for the combined
+domain of all common sums. Indeed \(B\) has zero margins since \(7=1\)
+in the field. A full-rank factorization \(B=UV^\top\) forces both
+factor lists to have zero vector sum. Row and column permutations
+sort their words, and simultaneous contragredient linear changes
+preserve the actual products. Nonzero common sums normalize to one.
+The rank-two finite cover consists of 10,659 sorted zero-sum words,
+103 first-factor orbits under the 180 invertible linear maps, and
+2,195,754 tagged cases at sums zero and one. Explicit occurrence
+lifts certify the upper bound. At rank three, two disjoint identical
+pairs on either side, or identical pairs on both sides, are covered
+by the repeated-line constructions. Otherwise transpose so the
+first factor has distinct vectors and the opposite factor at most
+one repeated pair (a triple is allowed).
+Normalize an independent triple of the first factor to the
+standard basis; the other four vectors sum to its basis sum.
+The 8,149 normalized sets have 106 linear orbits. The opposite
+factor ranges over 9,706,503 zero-sum seven-sets and 119,133
+zero-sum five-sets each augmented by a pair of one of 64 vectors.
+There are 17,331,015 opposite words per first-factor representative.
+The matching and degree bounds proved above cover the easy cases;
+for the rest, write \(a=x+2y\) in the two binary coordinates
+and use the exact bit lift \((x+z,y+z,z)\), with additions
+in \(\mathbb F_2\) and \(z\in\{0,1\}\). They give three nonnegative
+occurrence layers with bounded degrees of the required parity.
+Pad each layer by even deficits and use Hall decomposition.
+The independent finite check covers all 3,674,175,180 rank-three
+tagged cases at the two normalized sums, including 20,191,062
+literal residual lifts; no case is unknown. The rank-one extremal examples
+already attain eleven. The supplementary proof notes give the
+finite two-pair and two-strip reductions used in this argument. Consequently any example of support twelve
+at order seven must have centered rank four, five or six. This does
+not settle order seven or the five other odd sizes.
+
+\subsection{Five-element rank-two rectangles and absorption}
+The balanced-lift construction extends from affine lines to every
+zero-margin \(5\times5l\) rectangle of rank at most two, and its
+transpose. For each nonzero coefficient the row degree is \(2l\)
+and the column degree is two. To reduce the finite proof, write a
+rank-two rectangle as \(UV^\top\) with both factors full rank.
+The factor sums vanish. Partition the column factor word into
+zero-sum words of lengths five or ten, as in the augmentation-ideal
+argument. Every five-by-five tile has a balanced lift. Collinear
+row factors are covered by the affine-line theorem. The remaining
+five-word factors have sixteen linear orbit representatives;
+one paired type is covered by the earlier paired construction,
+and the other fifteen each have a full literal occurrence
+certificate over the 429,500 irreducible ten-words. The latter
+finite union covers 6,442,500 relative word/type pairs.
+Only physical row/column permutations, simultaneous inverse
+factor changes and common nonzero scalar multiplication are used
+to transfer the witnesses. Concatenate coefficient layers to
+obtain the stated margins.
+
+For arbitrary zero-margin rank-two squares of order \(5k\), the
+zero-sum results in~\cite{reiher} permit successive removal of a
+zero-sum quintet whenever a factor word has length at least twenty,
+or length fifteen and total sum zero. At length ten split if
+possible. Each factor list thus has at most one irreducible ten-word.
+Every tile except possibly a single \(10\times10\) tile is covered
+by the preceding rectangle theorem. A balanced lift of that tile
+completes the square with \(8k\) permutation terms or fewer.
+
+One further entire ten-word class is covered: a zero-margin
+\(10\times5l\) rectangle of rank at most two whose rows have
+multiplicities \((4,4,1,1)\) of four distinct words has a lift with
+row degree \(2l\) and column degree four per nonzero coefficient.
+The finite ten-by-ten step covers nine linear first-factor
+representatives against the full irreducible ten-word domain,
+3,865,500 relative word/type pairs. A useful analytic ingredient
+is the following completion lemma. For any abelian group of order
+\(q\), a prescribed row of pairs summing cellwise to a word of
+length \(ql\), containing exactly \(2l\) tokens of each group
+element, extends to \(q\) identical rows. Regard the pairs as edges
+on group elements and orient Euler tours, giving each symbol \(l\)
+incoming and \(l\) outgoing tokens. Use the pairs
+\((x_j+t,y_j-t)\) for every \(t\in G\). The row margins remain
+\(2l\) and each column has two tokens of every symbol. The
+original pairs are retained at \(t=0\). This allows omitted
+reservoir rows to be exchanged for the two exceptional rows;
+the finite certificates verify the literal exchanges and the
+unrestricted occurrence fallback. Partitioning into the solved
+rectangles and gluing yields the square upper \(8k\), also for
+block partitions with no global rank constraint.
+
+For absorption, a zero-sum irreducible ten-word \(W\) and a zero-sum
+quintet \(Q\) can be partitioned into three quintets only if the
+three parts use \(Q\) with multiplicities \((1,1,3)\) or
+\((1,2,2)\). Conversely two disjoint choices of these sizes
+with cancelling sums give the third automatically. Exact subset
+sum enumeration of the 48 affine ten-word types against 4,755
+quintets gives 217,726 positive cases of 228,240, with 10,514
+failures of this partition criterion. These failures do not
+exclude an original permutation representation of support \(8k\).
+The remaining irreducible ten-by-ten pairs are not all covered,
+and the unrestricted zero-sum interval remains \([8k,8k+8]\).
+
+\subsection{A sparse physical core for odd coefficient groups}
+Let \(G\) be an odd finite abelian group of order \(q\), \(n=qk\).
+For a zero-margin square, assign at each cell of value \(a\)
+a convex combination of the unordered pair palettes
+\(\{b,a-b\}\), including zero tokens. Require the expected
+occurrence of each symbol to be \(2k\) on each row and column.
+The uniform ordered-pair assignment is feasible. At an extreme
+point, keep all integral cells fixed and form the bipartite graph
+of fractional cells. If \(r_e\) is the number of positive
+palettes at edge \(e\), every connected component \(H\) satisfies
+\[
+ \sum_{e\in H}(r_e-1)\le(q-1)(|V(H)|-1).
+\]
+Indeed, variations preserving the per-cell sum have dimension
+\(\sum(r_e-1)\). Each vertex gives at most \(q-1\) independent
+symbol constraints, with \(q-1\) further dependencies from
+equality of total row and column variation on the component.
+An excess dimension gives a nonzero feasible perturbation in
+both directions, contradicting extremeness. Hence there are at
+most \((q-1)(2n-1)\) fractional cells, or \(8n-4\) over
+\(\mathbb F_5\). For a fixed label and two fixed palettes, the
+edges supporting both form a forest: alternating transfer on a
+cycle would again contradict extremeness.
+
+For any odd prime field \(\mathbb F_p\), the palette differences
+of two distinct labels, using the double palette as reference
+for each, form an integer basis of the index-\(p\) lattice
+\(\sum d_g=0,\ \sum gd_g=0\bmod p\). Normalize the labels to
+zero and one by an affine symbol change. Their involutions
+form the path \(0,1,-1,2,-2,\ldots,m,-m\), \(p=2m+1\),
+with endpoint loops. Write \(x_i\) for successive nonloop
+edge counts, and \(l_0,l_1\) for the loops. The equations
+\(C_0=2l_0+x_1\), \(C_i=x_i+x_{i+1}\) and
+\(C_{2m}=x_{2m}+2l_1\), together with the label-zero total,
+determine all counts uniquely. In fact
+\[
+ p x_1=C_0+2\sum_{j=1}^m\sum_{r=1}^{2j-1}(-1)^{r+1}C_r-2h_0.
+\]
+The right-hand side is divisible by \(p\) by the total-count
+and weighted-sum congruences, since the coefficient of each
+path coordinate is \(1-2v_r\bmod p\). Thus all counts are integral
+and the differences give the claimed basis. In a signed boundary
+of a fractional component the two congruences hold by cancellation
+of internal edges. A bridge, a two-edge cut of different labels,
+or a label occurring once on a cut of at most two labels is
+therefore impossible: that edge would have integral palette counts.
+Degree-two chains have the same label and complementary pair
+distributions. Together with the forest property these exclude
+cactus components. None of these facts proves a simultaneous
+integer assignment on a general core.
+
+A stronger local result over \(\mathbb F_5\) concerns signed
+palette counts. For each label \(a\) and sign \(\epsilon\), let
+\(h_{a,\epsilon}\) count actual boundary edges. Suppose an
+integral signed count vector \(C\) has
+\[
+ \sum C_g=2\sum_{a,\epsilon}\epsilon h_{a,\epsilon},
+ \qquad \sum gC_g\equiv\sum_{a,\epsilon}\epsilon a h_{a,\epsilon}
+ \pmod5.
+\]
+If a fractional assignment of pair palettes realizes these
+counts, an integral assignment also exists. To verify this
+finite lattice assertion, eliminate a reference palette per
+group. The zero-total difference lattice has coordinates
+\((\sum g d_g/5,d_2,d_3,d_4)\).
+Every full generator basis has one reference in each of the
+ten groups and four additional columns. The three possible
+extra multiplicity patterns are \(1+1+1+1,2+1+1,2+2\).
+Subtract integer floors of the basis coefficients. For a
+four-column difference matrix \(M\) of determinant magnitude
+\(D>0\), enumerate \(z\in\{0,\ldots,D-1\}^4\) with
+\(Mz=0\bmod D\), and complete each group total by its reference.
+This enumerates every lattice point in the fundamental
+parallelepiped. The exact finite certificate covers 11,040
+independent bases (determinants one, two or three), with 400
+distinct nonzero remainder points; all have literal integer
+palette realizations. Adding the floors back proves the claim.
+It applies to each signed cut separately, not to simultaneous
+choices on shared edges. A global compatible integral
+completion of the sparse core is still open; local normality
+does not imply it.
+
+\subsection{Exact extension-field profile at order four}
+At order four the coefficient group of \(\mathbb F_{p^r}\) is
+\((\mathbb Z/p\mathbb Z)^r\). The retained exact finite
+classification for \(r\ge2\) is
+\[
+\begin{array}{c|rrrrrr}
+p\backslash r&2&3&4&5&6&\ge7\\\hline
+2&6&7&8&9&9&10\\
+3&8&9&9&10&10&10\\
+5&9&9&10&10&10&10\\
+7&9&10&10&10&10&10\\
+11,13&9&10&10&10&10&10\\
+p\ge17&10&10&10&10&10&10
+\end{array}
+\]
+The entries below the saturation threshold are finite
+permutation-span computations, with upper certificates by
+covering the relevant coordinate-slice spaces and lower
+certificates excluding all shorter column subsets. All higher
+orders in this table refer to group order or extension degree,
+not matrix size. Entries of group order at least 170 follow
+from the saturation theorem. Here is the finite upper-bound criterion used for the smaller
+entries. The \(24\) compact permutation columns span the
+ten-dimensional space. If the coefficient group is elementary
+abelian of characteristic \(p\), write its matrix as scalar
+coordinate slices spanning \(W\). A representation with at most
+\(K\) terms exists exactly when some \(K\) independent permutation
+columns span a space containing \(W\). Equivalently \(W^\perp\)
+contains a \((10-K)\)-space whose common allowed columns have
+rank \(K\). For binary groups enumerate the subspaces by unique
+highest-pivot cosets, pruning only when a good smaller space is
+already present. The complete bad-space counts for \(K=9\),
+dimensions zero through four, are \(1,296,3683,860,0\);
+for \(K=8\), dimensions zero through six, they are
+\(1,1023,147879,2669986,2118522,1980,0\). The remaining
+binary cases and the explicit lower witnesses are in the
+finite profile evidence.
+
+For the exceptional ternary group \(C_3^4\), let \(S\) consist
+of both signs of the 4,573 projective reductions of the original
+normals in \(\mathbb F_3^{10}\). If four slices avoid all normals,
+their common annihilator has dimension at least six and its
+nonzero differences avoid \(S\). A symmetric function \(f\)
+supported on \(S\cup\{0\}\) with nonnegative Fourier transform
+bounds the size of any such difference-avoiding set \(C\) by
+\(|C|\le 59049 f(0)/\widehat f(0)\): sum \(f(x-y)\) over
+\(C\times C\) and apply Fourier inversion, retaining only the
+nonnegative zero-frequency contribution. The exact integer
+certificate uses the eighteen normal orbits, \(f(0)=1000037\),
+and \(\widehat f(0)=100550169\). All 59,049 Fourier values are
+nonnegative (checked in the integer cyclotomic ring), giving
+\(|C|\le587<3^6\). The retained lower witness excludes all
+43,482 rank-eight flats. This gives diameter nine rather than
+ten; the other small extension cases use the explicit
+permutation-span and complement-space certificates. These
+are finite arguments, not an interpolation in field order.
+
+\subsection{Integer extremal problem: separate research status}
+For signed integer semi-magic squares of order four, the
+related question asks for the least height
+\(H=\max_{ij}|a_{ij}|\) allowing support ten. A verified
+height-48 example gives an upper bound. The global minimum is
+not established here. An analytic restriction is that a
+support-ten square at height at most \(H\), \(H\ge3\), cannot
+have all row-pair and column-pair sup distances at least
+\(2H-2\). The retained finite exclusion of extreme-entry
+patterns proves this restriction; independently the repeated-line
+subclass has exact minimum 48. A separate ongoing search
+records exclusions in 4,630 of 5,752 sign/sum classes for the
+height-47 domain, including primary and transported exclusions.
+This is a research-status count, not a fully independently
+replayed proof of those classes or a global lower bound.
+No unverified lower endpoint is claimed.
+
+\section{Conclusion and reproducibility}
+The distribution formulas and extension coupling are analytic.
+The exact small-order maxima, saturated flats and finite certificate
+steps are computational proofs with explicitly specified finite domains.
+The six odd four-element sizes, the general five-element diameter,
+and 74 types in the order-four finite catalogue remain unresolved.
+The affine-line equality does not imply equality for arbitrary
+zero-sum matrices. Finite group classification and pointwise inclusion
+are distinct from asymptotic fixed-group results. No general finite
+diameter formula is claimed.
+
+AI-assisted proof development, coding, verification and exposition
+were used. The article distinguishes finite computational evidence from
+the general arguments that extend it to the stated domains.
+
+\begin{thebibliography}{9}
+\bibitem{leep}
+D. B. Leep and G. Myerson, \emph{Marriage, Magic, and Solitaire},
+American Mathematical Monthly (1999).
+\href{https://doi.org/10.1080/00029890.1999.12005064}{DOI}.
+\bibitem{mo}
+G. Myerson, contribution to \emph{Open problems which might benefit
+from computational experiments}, MathOverflow.
+\href{https://mathoverflow.net/a/499014}{Answer 499014}.
+\bibitem{brualdi2015}
+R. A. Brualdi and M. W. Meyer, article on the covering radius of
+permutation-matrix spaces, 2015.
+\href{https://doi.org/10.1016/j.ejc.2014.09.005}{DOI}.
+\bibitem{donor}
+FlareZ123/sniper, \emph{Signed permutation support:
+exact rational--integer dichotomy at order five}, 1 December
+2026, pinned commit ee80a664df3db8b858d04afd7088c879c8876c30.
+\href{https://github.com/FlareZ123/sniper/blob/ee80a664df3db8b858d04afd7088c879c8876c30/problems/semimagic-integer-small/im-results/signed-support-dichotomy-agent30.md}{Primary result and checker}.
+
+\bibitem{myersonstudy}
+T. Bakhodirkhodzhaev, related Myerson permutation-matrix support study.
+\href{https://doi.org/10.5281/zenodo.25085193}{DOI}.
+\bibitem{egz}
+P. Erd\H{o}s, A. Ginzburg and A. Ziv, Theorem in the additive
+number theory, Bull. Research Council Israel 10F (1961), 41--43.
+\bibitem{reiher}
+C. Reiher, On Kemnitz' conjecture concerning lattice points in the plane,
+\href{https://arxiv.org/abs/1603.06161}{arXiv:1603.06161}.
+\end{thebibliography}
+\end{document}

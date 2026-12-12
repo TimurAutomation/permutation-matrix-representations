@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, cite the article below."
+title: "Permutation Matrix Representations over Fields and Abelian Groups"
+type: dataset
+authors:
+  - family-names: Bakhodirkhodzhaev
+    given-names: Timur
+    orcid: "https://orcid.org/0009-0009-0068-8582"
+version: "1"
+doi: "10.5281/zenodo.25115549"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "Permutation Matrix Representations over Fields and Abelian Groups"
+  authors:
+    - family-names: Bakhodirkhodzhaev
+      given-names: Timur
+      orcid: "https://orcid.org/0009-0009-0068-8582"
+  year: 2026
+  doi: "10.5281/zenodo.25115549"
