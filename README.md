@@ -28,7 +28,7 @@ $$N_2(n,G;0)=\frac{q-1-\tau}{2}D_n+\tau T_n.$$
 
 $$N_2(n,G;s)=\frac{q-2-r_s}{2}B_n+r_sV_n,\quad s\ne0.$$
 
-These are exact counts of distinct matrices at minimum support two, not numbers of representations. At fixed $q$, the zero-sum count decreases strictly with $\tau$ for $n\ge4$. For nonzero $s$, the count decreases strictly with $r_s$ for $n\ge4$. The aggregate count is independent of group structure for $n\le5$ and increases strictly with $\tau$ for $n\ge6$ (Corollary 4). [Matching definitions](Article.en.pdf#page=3); [dependence on group structure](Article.en.pdf#page=4).
+These are exact counts of distinct matrices at minimum support two, not numbers of representations. At fixed $q$, the zero-sum count decreases strictly with $\tau$ for $n\ge4$. For nonzero $s$, the count decreases strictly with $r_s$ for $n\ge4$. The aggregate count is independent of group structure for $n\le5$ and increases strictly with $\tau$ for $n\ge6$ (Corollary 4). [Matching definitions](Article.en.pdf#page=3); [dependence on group structure](Article.en.pdf#page=5).
 
 ### 2. Complete distribution at order three
 
@@ -38,7 +38,7 @@ $$\#\{A:\beta_G(A)\ge6-m\}=\frac{6!}{q}[x^6]\left(\sum_{j=0}^m\frac{x^j}{j!}\rig
 
 The maximum minimum support is $6-\lceil6/q\rceil$.
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=5).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=6).
 
 ### 3. Exact diameter ranges over the additive group of F4
 
@@ -48,13 +48,13 @@ $$M(2L)=3L+1\quad(L\ge3),\qquad M(2L+1)=3L+3\quad(L\ge9).$$
 
 For $3\le L\le8$, the proven interval is $[3L+2,3L+3]$. Thus the six remaining odd orders are 7, 9, 11, 13, 15, and 17. The general upper and lower bounds do not close these six cases.
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=6).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=7).
 
 ### 4. Order seven, centered rank at most three
 
 For a semi-magic square of order seven with common sum $s$, set $B=A-sJ$. Among matrices with $\operatorname{rank}_{\mathbb F_4}B\le3$, the maximum minimum support is exactly 11, over all common sums combined. The unrestricted order-seven maximum remains in $[11,12]$.
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=25).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=26).
 
 ### 5. Universal support preservation through order four
 
@@ -64,7 +64,7 @@ $$\beta_H(A)=\beta_G(\iota A).$$
 
 This is pointwise preservation of minimum support, not only equality of maxima.
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=15).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=16).
 
 ### 6. Counterexample at every larger order
 
@@ -74,7 +74,7 @@ $$\beta_H(A)=9,\qquad \beta_G(\iota A)=8.$$
 
 Together with the preceding result this gives the exact threshold for universal pointwise preservation.
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=16).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=17).
 
 ### 7. Stochastic bounds under finite extensions
 
@@ -84,7 +84,7 @@ $$X_H\le X_G\le X_H+X_K$$
 
 almost surely. Here $X_G$ is the minimum support of a uniformly chosen semi-magic square of fixed order $n$ over $G$; $X_H$ and $X_K$ have the corresponding uniform marginal distributions. In particular, $M_H(n)\le M_G(n)\le\min\{(n-1)^2+1,M_H(n)+M_K(n)\}$. The finite-group diameter is monotone under subgroup inclusion despite failure of pointwise invariance.
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=17).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=18).
 
 ### 8. Strict lower bounds in three residue classes
 
@@ -96,7 +96,7 @@ $$M_{C_5,0}(5k+4)\ge8k+7\quad(k\ge1).$$
 
 These bounds transfer to the unrestricted maximum over finite abelian groups whose orders are divisible by five.
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=18).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=19).
 
 ### 9. Exact order five and the general upper envelope
 
@@ -106,7 +106,7 @@ $$\beta_{\mathbb F_5}(A)\le8k+c_r+[s\ne0],\qquad (c_0,c_1,c_2,c_3,c_4)=(8,8,10,1
 
 The displayed bound also gives the order-based envelope because it is nondecreasing in $d\le n$. At order five, the maximum equals eight at every common sum. At order $5k$ with $k\ge1$ and common sum zero, the unrestricted maximum lies in $[8k,8k+8]$. The general maximum remains open.
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=20).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=21).
 
 ### 10. Affine-line families
 
@@ -114,33 +114,33 @@ For zero-margin rectangles with both dimensions multiples of five and rows lying
 
 In the corresponding square family of order $5k$, the exact maximum is $8k$. This equality is restricted to that family.
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=22).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=23).
 
 ### 11. Rank-two rectangles and a single residual block
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=25).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=26).
 
 Every zero-margin $5\times5l$ rectangle over $\mathbb F_5$ of rank at most two, and its transpose, has a balanced lift with each nonzero coefficient occurring $2l$ times per row and twice per column (for the untransposed rectangle, $l\ge1$). Arbitrary zero-margin rank-two squares of order $5k$ reduce to at most one unresolved $10\times10$ tile after gluing the solved rectangles. A balanced lift of that tile suffices for the bound $8k$; failure of this sufficient construction would not prove a lower bound.
 
 The additional class of rank-at-most-two $10\times5l$ rectangles with four distinct row words of multiplicities $(4,4,1,1)$ has a balanced lift with row degree $2l$ and column degree four for each nonzero coefficient. The ten-by-ten step covers 3,865,500 relative word/type pairs.
 
-The finite absorption test succeeds in 217,726 of 228,240 specified ten-word/quintet cases. The 10,514 failures concern only this partition criterion; these counts are not a proof percentage for the unrestricted problem. [Additional class and absorption](Article.en.pdf#page=26).
+The finite absorption test succeeds in 217,726 of 228,240 specified ten-word/quintet cases. The 10,514 failures concern only this partition criterion; these counts are not a proof percentage for the unrestricted problem. [Additional class and absorption](Article.en.pdf#page=27).
 
 ### 12. Sparse physical core and cut law
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=26).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=27).
 
 For a zero-margin square over an odd finite abelian group of order $q$ with $n=qk$, the palette polytope has an extreme point whose fractional-cell graph has at most $(q-1)(2n-1)$ edges. For $\mathbb F_5$, this is $8n-4$. In each component, the sum of the positive-palette counts minus one per edge is bounded by $(q-1)(|V|-1)$.
 
-For any odd prime field, the two-label palette differences form an integer basis of the weighted-zero lattice specified in Section 7.3. A bridge, a two-edge cut with distinct labels, and a label appearing only once on a cut of at most two labels are excluded in the fractional core. Over $\mathbb F_5$, integral signed count data satisfying the stated congruences and admitting a fractional palette assignment admit an integral assignment on that cut. The certificate covers 11,040 bases and 400 nonzero remainder points. Individual cut realizability does not establish a simultaneous integral completion of the core. [Two-label restriction and signed-cut normality](Article.en.pdf#page=27).
+For any odd prime field, the two-label palette differences form an integer basis of the weighted-zero lattice specified in Section 7.3. A bridge, a two-edge cut with distinct labels, and a label appearing only once on a cut of at most two labels are excluded in the fractional core. Over $\mathbb F_5$, integral signed count data satisfying the stated congruences and admitting a fractional palette assignment admit an integral assignment on that cut. The certificate covers 11,040 bases and 400 nonzero remainder points. Individual cut realizability does not establish a simultaneous integral completion of the core. [Two-label restriction and signed-cut normality](Article.en.pdf#page=28).
 
 ### 13. Uniform saturation and exact order-four threshold
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=23).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=24).
 
 Put $D=(n-1)^2+1$ for $n\ge2$. Every finite abelian group with $|G|\ge\max\{2,\binom{n!}{D-1}\}$ has $M_G(n)=D$.
 
-At order four the exact uniform threshold is 170: every finite abelian group of order at least 170 has maximum ten, whereas $M_{C_{13}^2}(4)=9$. In the finite catalogue below 170, 250 of 324 isomorphism types are exact, and the remaining 74 have interval $[9,10]$. [Catalogue coverage](Article.en.pdf#page=24).
+At order four the exact uniform threshold is 170: every finite abelian group of order at least 170 has maximum ten, whereas $M_{C_{13}^2}(4)=9$. In the finite catalogue below 170, 250 of 324 isomorphism types are exact, and the remaining 74 have interval $[9,10]$. [Catalogue coverage](Article.en.pdf#page=25).
 
 ### 14. Exact profile for extension fields at order four
 
@@ -157,7 +157,7 @@ For additive $\mathbb F_{p^r}$ with $r\ge2$, the complete order-four profile is:
 
 This is an exact profile at matrix order four, not a classification for arbitrary matrix order.
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=27).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=28).
 
 ### 15. Height of an integer support-ten square
 
@@ -165,15 +165,15 @@ For signed integer semi-magic squares of order four, define height $H=\max_{ij}|
 
 At height 47 the reported search excludes 4,630 of 5,752 sign/sum classes by primary and transported exclusions. That is a research-status count rather than a full independent replay or a global lower bound.
 
-[Full proof or scoped statement in the manuscript](Article.en.pdf#page=28).
+[Full proof or scoped statement in the manuscript](Article.en.pdf#page=29).
 
 ## Scope and reproducibility
 
-The paper combines analytic arguments with finite computational certificates. No unrestricted optimum is claimed for the six remaining F4 sizes, the general F5 problem, or the integer height problem. Independent human peer review is not established. AI-assisted mathematical development, computation and exposition were used.
+The paper combines analytic arguments with finite computational certificates. No unrestricted optimum is claimed for the six remaining F4 sizes, the general F5 problem, or the integer height problem. Independent human peer review is not established. This work was carried out with substantial assistance from GPT-6.2.
 
 ## Files
 
-- [Article (PDF, 29 pages)](Article.en.pdf)
+- [Article (PDF, 30 pages)](Article.en.pdf)
 - [LaTeX source](Article.en.tex)
 - Computational evidence and supplementary arguments: proof-materials.zip, distributed as a [release asset](https://github.com/TimurAutomation/permutation-matrix-representations/releases).
 
@@ -181,4 +181,4 @@ The archive contains its own reproduction instructions and SHA-256 checksums. Th
 
 ## Citation and rights
 
-See [CITATION.cff](CITATION.cff), [citation.bib](citation.bib) and [LICENSE.md](LICENSE.md) for citation, rights and attribution. AI-assisted mathematical development, computation and exposition were used, including GPT-6.2 for manuscript assembly and editorial checks.
+See [CITATION.cff](CITATION.cff), [citation.bib](citation.bib) and [LICENSE.md](LICENSE.md) for citation, rights and attribution.
