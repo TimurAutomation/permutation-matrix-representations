@@ -1,0 +1,60 @@
+{
+  "unified": {
+    "title": "Permutation Matrix Representations over Fields and Abelian Groups",
+    "version": "1",
+    "doi": "10.5281/zenodo.25115549",
+    "authors": [
+      {
+        "name": "Timur Bakhodirkhodzhaev",
+        "orcid": "0009-0009-0068-8582"
+      }
+    ],
+    "language": "en",
+    "abstract": "We investigate the minimum number of distinct permutation matrices needed in an additive representation of a semi-magic square over an abelian group. We count the second support layer for every common sum and matrix order, and determine the complete distribution at order three. Over the additive group of the field of four elements, we establish exact maximum support for the even and large odd ranges, leaving six odd intervals unresolved. We prove the sharp order-four threshold for preservation of individual support under group inclusion, and an all-order stochastic sandwich for finite abelian extensions. These statements distinguish distribution, maximum support, and pointwise invariance. For the five-element field, we give an all-order upper bound, exact order-five values, sharp bounds for restricted families, and a sparse-core reduction. We also give the exact order-four group saturation threshold, the extension-field profile, and the extent of the finite classification. Exact computations are specified where they are essential to a proof; no general finite diameter formula is asserted.",
+    "keywords": [
+      "semi-magic matrices",
+      "permutation matrices",
+      "finite fields",
+      "finite abelian groups",
+      "support",
+      "diameter"
+    ],
+    "msc": [
+      "05B20",
+      "05C70",
+      "20K01"
+    ],
+    "msc2020": [
+      "05B20",
+      "05C70",
+      "20K01"
+    ],
+    "rights": {
+      "article": "CC-BY-4.0",
+      "original_materials": "CC-BY-4.0",
+      "third_party": "Original rights retained"
+    },
+    "revision_date": "2026-12-13",
+    "localized_metadata": {
+      "en": {
+        "title": "Permutation Matrix Representations over Fields and Abelian Groups",
+        "abstract": "We investigate the minimum number of distinct permutation matrices needed in an additive representation of a semi-magic square over an abelian group. We count the second support layer for every common sum and matrix order, and determine the complete distribution at order three. Over the additive group of the field of four elements, we establish exact maximum support for the even and large odd ranges, leaving six odd intervals unresolved. We prove the sharp order-four threshold for preservation of individual support under group inclusion, and an all-order stochastic sandwich for finite abelian extensions. These statements distinguish distribution, maximum support, and pointwise invariance. For the five-element field, we give an all-order upper bound, exact order-five values, sharp bounds for restricted families, and a sparse-core reduction. We also give the exact order-four group saturation threshold, the extension-field profile, and the extent of the finite classification. Exact computations are specified where they are essential to a proof; no general finite diameter formula is asserted.",
+        "keywords": [
+          "semi-magic matrices",
+          "permutation matrices",
+          "finite fields",
+          "finite abelian groups",
+          "support",
+          "diameter"
+        ]
+      }
+    },
+    "discovery": {
+      "scholar": {
+        "landing_url_planned": "https://timurautomation.github.io/mathematical-proofs/permutation-matrix-representations/",
+        "pdf_url_planned": "https://timurautomation.github.io/mathematical-proofs/permutation-matrix-representations/Article.en.pdf"
+      }
+    },
+    "pages": 30
+  }
+}

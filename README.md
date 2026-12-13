@@ -1,8 +1,8 @@
 # Permutation Matrix Representations over Fields and Abelian Groups
 
-Timur Bakhodirkhodzhaev · [ORCID](https://orcid.org/0009-0009-0068-8582)
+Timur Bakhodirkhodzhaev · [ORCID](https://orcid.org/0009-0009-0068-8582) · 13 December 2026
 
-[Version DOI: 10.5281/zenodo.25115549](https://doi.org/10.5281/zenodo.25115549) (resolves after Zenodo publication).
+[Version DOI: 10.5281/zenodo.25115549](https://doi.org/10.5281/zenodo.25115549) 
 
 ## Abstract
 
@@ -175,9 +175,9 @@ The paper combines analytic arguments with finite computational certificates. No
 
 - [Article (PDF, 30 pages)](Article.en.pdf)
 - [LaTeX source](Article.en.tex)
-- Computational evidence and supplementary arguments: proof-materials.zip, distributed as a [release asset](https://github.com/TimurAutomation/permutation-matrix-representations/releases).
+- Computational evidence and supplementary arguments: Proof-materials.zip, distributed as a [release asset](https://github.com/TimurAutomation/permutation-matrix-representations/releases).
 
-The archive contains its own reproduction instructions and SHA-256 checksums. The paper does not claim complete formal machine verification. The full mathematical proofs and supporting lemmas are in the article.
+The archive contains its own reproduction instructions and SHA-256 checksums. The paper does not claim complete formal machine verification. The article gives the mathematical arguments; the companion archive supplies the computational evidence and supplementary arguments.
 
 ## Citation and rights
 
