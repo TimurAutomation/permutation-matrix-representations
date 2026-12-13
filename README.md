@@ -171,7 +171,7 @@ At height 47 the reported search excludes 4,630 of 5,752 sign/sum classes by pri
 
 ## Scope and reproducibility
 
-The paper combines analytic arguments with finite computational certificates. No unrestricted optimum is claimed for the six remaining F4 sizes, the general F5 problem, or the integer height problem. Independent human peer review is not established. This work was carried out with substantial assistance from GPT-6.2.
+The paper combines analytic arguments with finite computational certificates. No unrestricted optimum is claimed for the six remaining F4 sizes, the general F5 problem, or the integer height problem. This work was carried out with substantial assistance from GPT-6.2.
 
 ## Files
 
@@ -179,7 +179,7 @@ The paper combines analytic arguments with finite computational certificates. No
 - [LaTeX source](Article.en.tex)
 - Computational evidence and supplementary arguments: Proof-materials.zip, distributed as a [release asset](https://github.com/TimurAutomation/permutation-matrix-representations/releases).
 
-The archive contains its own reproduction instructions and SHA-256 checksums. The paper does not claim complete formal machine verification. The article gives the mathematical arguments; the companion archive supplies the computational evidence and supplementary arguments.
+The archive contains its own reproduction instructions and SHA-256 checksums. The article gives the mathematical arguments; the companion archive supplies the computational evidence and supplementary arguments.
 
 ## Citation and rights
 
