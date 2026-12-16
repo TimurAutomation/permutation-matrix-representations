@@ -1,8 +1,8 @@
 {
   "unified": {
     "title": "Permutation Matrix Representations over Fields and Abelian Groups",
-    "version": "1",
-    "doi": "10.5281/zenodo.25115549",
+    "version": "1.0.1",
+    "doi": "10.5281/zenodo.25259036",
     "authors": [
       {
         "name": "Timur Bakhodirkhodzhaev",
@@ -34,7 +34,7 @@
       "original_materials": "CC-BY-4.0",
       "third_party": "Original rights retained"
     },
-    "revision_date": "2026-12-13",
+    "revision_date": "2026-12-16",
     "localized_metadata": {
       "en": {
         "title": "Permutation Matrix Representations over Fields and Abelian Groups",
@@ -55,6 +55,6 @@
         "pdf_url_planned": "https://timurautomation.github.io/mathematical-proofs/permutation-matrix-representations/Article.en.pdf"
       }
     },
-    "pages": 32
+    "pages": 34
   }
 }

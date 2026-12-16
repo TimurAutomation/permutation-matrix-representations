@@ -22,15 +22,15 @@
 \newcommand{\xor}{\mathbin{\oplus}}
 \title{Permutation Matrix Representations over Fields and Abelian Groups}
 \author{Timur Bakhodirkhodzhaev}
-\date{13 December 2026}
-\hypersetup{pdftitle={Permutation Matrix Representations over Fields and Abelian Groups},pdfauthor={Timur Bakhodirkhodzhaev},pdfkeywords={semi-magic matrices; permutation matrices; finite fields; finite abelian groups; support; diameter},pdfsubject={Combinatorics; MSC2020 05B20, 05C70, 20K01; DOI 10.5281/zenodo.25115549}}\begin{document}
+\date{16 December 2026}
+\hypersetup{pdftitle={Permutation Matrix Representations over Fields and Abelian Groups},pdfauthor={Timur Bakhodirkhodzhaev},pdfkeywords={semi-magic matrices; permutation matrices; finite fields; finite abelian groups; support; diameter},pdfsubject={Combinatorics; MSC2020 05B20, 05C70, 20K01; DOI 10.5281/zenodo.25259036}}\begin{document}
 \begin{center}
 \vspace*{-3mm}
 {\fontsize{21}{25}\selectfont\bfseries
 Permutation Matrix Representations\\
 over Fields and Abelian Groups\par}
 \vspace{2mm}{\normalsize Timur Bakhodirkhodzhaev\par}
-\vspace{1mm}{\normalsize\href{https://orcid.org/0009-0009-0068-8582}{\underline{ORCID}} \quad 13 December 2026 \quad \href{https://doi.org/10.5281/zenodo.25115549}{\underline{DOI}}\par}
+\vspace{1mm}{\normalsize\href{https://orcid.org/0009-0009-0068-8582}{\underline{ORCID}} \quad 16 December 2026 \quad \href{https://doi.org/10.5281/zenodo.25259036}{\underline{DOI}}\par}
 \end{center}
 \par\smallskip\begingroup\leftskip=4mm\rightskip=4mm plus 1.5em\relax
 \fontsize{11}{13.5}\selectfont\noindent{\fontsize{12}{14}\selectfont\bfseries Abstract}\par\smallskip\noindent
@@ -455,6 +455,7 @@ colors include a common color and the vertices lie in the same actual
 connected component of that residue graph; take the transitive closure.
 These are the terminal components.
 
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<150pt\relax\newpage\fi
 \begin{lemma}\label{trail}
 Suppose nonnegative integers \(t_v\) satisfy equal totals on the
 row and column sides. At ordinary active vertices require
@@ -946,6 +947,7 @@ the compact coordinates of order four. A flat \(W\) is a
 rational subspace spanned by a subset of \(\mathcal P\).
 Its saturated lattice is \(\Lambda_W=W\cap\mathbb Z^{10}\).
 
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<90pt\relax\newpage\fi
 \begin{lemma}\label{sat}
 Every such flat of rank \(r\) has a basis consisting of \(r\)
 permutation columns which generates \(\Lambda_W\) over the
@@ -1571,6 +1573,7 @@ the last row, three with label one but none of that budget
 remaining. Thus, \(T\ge8k\), in particular eight at order five.
 \end{proof}
 
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<120pt\relax\newpage\fi
 \begin{theorem}\label{thm:affine}
 Let a rectangle over \(\mathbb F_5\) have zero sum on every
 row and column. Suppose both dimensions \(R,C\) are positive
@@ -1622,6 +1625,7 @@ concatenated. For a square use Hall decomposition. The constant
 rows in the preceding lower bound belong to this family.
 \end{proof}
 
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<155pt\relax\newpage\fi
 \section{Order-four saturation and finite group classification}
 \begin{theorem}\label{thm:saturation}
 For \(n\ge2\), \(D=(n-1)^2+1\), every finite abelian \(G\) with
@@ -1763,10 +1767,45 @@ every eight-column subset. In particular, order \(169\)
 does not saturate, establishing minimality of 170.
 \end{proof}
 
-For the finite catalogue below 170, 250 of the 324 isomorphism
+For the finite catalogue below 170, 256 of the 324 isomorphism
 types have exact values in the finite classification; the
-remaining 74 have interval \([9,10]\). This is a coverage
+remaining 68 have interval \([9,10]\). This is a coverage
 statement about a finite catalogue, not a complete formula.
+The published first version classified 250 types exactly. The companion
+catalogue records the additional rows and their provenance separately.
+
+
+\subsection[The group C4 x C12]{The group \(C_4\times C_{12}\)}
+The maximum minimum support over \(C_4\times C_{12}\) at matrix order
+four is \(9\).
+\par
+\begin{proof}
+Use the nine upper-left entries and the common sum as the ten
+coordinates of a semi-magic square. In these coordinates the integer
+normal criterion above reduces support at most nine to vanishing
+of one of the retained normals in both components. The same normal
+must vanish modulo \(4\) and modulo \(12\); two unrelated
+componentwise vanishings do not suffice.
+
+Row and column permutations, transposition, and multiplication by
+a unit modulo \(4\) preserve the cover problem. Apply these symmetries
+only to the outer \(C_4\) coordinate, applying the corresponding
+geometric transformation to the freely varying \(C_{12}\) coordinate.
+There are 933 orbits and their sizes sum to \(4^{10}=1,048,576\).
+For each representative \(x\), retain every normal \(h\) with
+\(h x=0\bmod 4\). The exact search tests whether their kernels
+cover \((\mathbb Z/12\mathbb Z)^{10}\), keeping every root of
+each last-coordinate congruence, including roots of nonunits.
+A terminal covering branch means that the entire residual domain
+is covered, not that no counterexample was found before a cap.
+The unshifted replay returns complete coverage for all 933 outer
+orbits without a node cap. A second replay uses shift symmetries for
+the 916 primitive orbits and the already bounded \(C_2\times C_{12}\)
+subgroup for the other 17. These computations use the same normal
+bank. The lower bound nine follows from the previously certified
+\(M_{C_2\times C_{12}}(4)=9\) by subgroup monotonicity.
+The order-four threshold of 170 is unchanged.
+\end{proof}
 For example, \(M_{C_5}(4)=M_{C_6}(4)=M_{C_7}(4)=7\).
 The latter values follow from exact breadth-first distance
 in the finite additive Cayley graph on compact coordinates
