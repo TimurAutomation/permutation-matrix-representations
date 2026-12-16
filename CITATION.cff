@@ -7,7 +7,7 @@ authors:
     given-names: Timur
     orcid: "https://orcid.org/0009-0009-0068-8582"
 version: "1.0.2"
-# Previous published version DOI: 10.5281/zenodo.25259036
+doi: "10.5281/zenodo.25299623"
 license: CC-BY-4.0
 preferred-citation:
   type: article
@@ -18,4 +18,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0009-0068-8582"
   version: "1.0.2"
   year: 2026
-  # Previous published version DOI: 10.5281/zenodo.25259036
+  doi: "10.5281/zenodo.25299623"
